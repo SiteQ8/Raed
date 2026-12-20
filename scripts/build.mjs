@@ -164,8 +164,10 @@ async function loadPages() {
   return out;
 }
 
+// Weeks start on Sunday, numbered by the ISO week of the Monday that follows.
 function weekOf(dateStr) {
   const d = new Date(dateStr + 'T00:00:00Z');
+  if (d.getUTCDay() === 0) d.setUTCDate(d.getUTCDate() + 1);
   const day = (d.getUTCDay() + 6) % 7;
   d.setUTCDate(d.getUTCDate() - day + 3);
   const firstThu = new Date(Date.UTC(d.getUTCFullYear(), 0, 4));
@@ -302,7 +304,7 @@ async function fill(body, ctx) {
     '{{newest_rows}}': newest.map(rowHtml).join('\n'),
     '{{kev_side}}': kev.slice(0, 6).map((k) => `<li><a class="cve" dir="ltr" href="/record/?id=${k.i}">${idHtml(k.i)}</a><p>${html(`${iso(k.r)} من ${iso(k.v)}`)}</p><span class="meta">أُدرجت في ${dateAr(k.da)}${k.ra ? ' وتستخدمها حملات فدية' : ''}</span></li>`).join(''),
     '{{week_link}}': weeks[0] ? `<a href="/week/${weeks[0].id}/">${esc(weeks[0].titleAr)}</a>` : '',
-    '{{weeks_list}}': weeks.map((w) => `<li><a href="/week/${w.id}/">${esc(w.titleAr)}</a><p>${esc(w.lineAr)}</p></li>`).join('') || '<li><p>تصدر أول نشرة يوم الاثنين.</p></li>',
+    '{{weeks_list}}': weeks.map((w) => `<li><a href="/week/${w.id}/">${esc(w.titleAr)}</a><p>${esc(w.lineAr)}</p></li>`).join('') || '<li><p>تصدر أول نشرة يوم الأحد.</p></li>',
     '{{latest_day}}': latestDay || '',
     '{{advisories_n}}': String(ctx.advisories.length),
     '{{hall_list}}': ctx.hall.length

@@ -1,4 +1,4 @@
-// Writes the weekly digest for every complete week (Monday to Sunday, UTC) held in the data window.
+// Writes the weekly digest for every complete week (Sunday to Saturday, Kuwait time) held in the data window.
 // A digest, once written, is kept, so the archive grows past the 30 day window.
 
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
@@ -22,6 +22,13 @@ function isoWeek(d) {
 }
 const ymd = (d) => d.toISOString().slice(0, 10);
 
+// The week starts on Sunday, as it does in Kuwait and across the Gulf. It keeps the number of the
+// ISO week its Monday falls in, so the archive numbering carries on without a break.
+function weekStartingSunday(sunday) {
+  const monday = new Date(sunday); monday.setUTCDate(monday.getUTCDate() + 1);
+  return isoWeek(monday);
+}
+
 function ordinalWeekAr(w) {
   return `الأسبوع ${w}`;
 }
@@ -33,18 +40,18 @@ async function main() {
   const dayFiles = (index.days || []).map((d) => d.d).sort();
   if (!dayFiles.length) return;
   const first = dayFiles[0];
-  // Weeks run Monday to Sunday in Kuwait time.
+  // Weeks run Sunday to Saturday in Kuwait time.
   const now = new Date(Date.now() + 3 * 3600 * 1000);
-  // Last Sunday that has fully passed (UTC). On Sunday itself the week is not complete yet.
-  const lastSunday = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
-  lastSunday.setUTCDate(lastSunday.getUTCDate() - ((lastSunday.getUTCDay() + 7) % 7 || 7));
+  // Last Saturday that has fully passed. On Saturday itself the week is not complete yet.
+  const lastSaturday = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+  lastSaturday.setUTCDate(lastSaturday.getUTCDate() - ((lastSaturday.getUTCDay() + 1) % 7 || 7));
 
   const existing = new Set((await readdir(WEEKS)).filter((f) => /W\d+\.json$/.test(f)).map((f) => f.replace('.json', '')));
   const made = [];
-  for (let end = new Date(lastSunday); ; end.setUTCDate(end.getUTCDate() - 7)) {
+  for (let end = new Date(lastSaturday); ; end.setUTCDate(end.getUTCDate() - 7)) {
     const start = new Date(end); start.setUTCDate(start.getUTCDate() - 6);
     if (ymd(start) < first) break;
-    const wk = isoWeek(start);
+    const wk = weekStartingSunday(start);
     if (existing.has(wk.id) && !process.argv.includes('--rewrite')) continue;
     const items = [];
     for (let d = new Date(start); d <= end; d.setUTCDate(d.getUTCDate() + 1)) {
