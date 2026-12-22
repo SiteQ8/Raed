@@ -34,7 +34,7 @@ const NAV = [
   ['cna', '/cna/', 'جهات الترقيم'],
   ['tools', '/tools/', 'الأدوات'],
   ['glossary', '/glossary/', 'المصطلحات'],
-  ['raed', '/about/', 'عن رائد'],
+  ['raed', '/about/', 'كيف يعمل'],
 ];
 
 // The serial carries the identity of a record, so the CVE-year prefix is set quieter than the number after it.
@@ -65,9 +65,8 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="alternate" type="application/atom+xml" title="${NAME}: الثغرات الحرجة والمستغلة" href="/feed.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Sans:wght@400;600&family=Reem+Kufi:wght@600&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/reem-kufi-arabic-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
 <link rel="stylesheet" href="/assets/css/mobile.css" media="(max-width: 760px)">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -110,7 +109,7 @@ ${body}
           <li><a href="/hall-of-fame/">قاعة الشرف</a></li>
           <li><a href="/faq/">الأسئلة الشائعة</a></li>
           <li><a href="/data/">البيانات للتنزيل</a></li>
-          <li><a href="/about/">عن رائد</a></li>
+          <li><a href="/about/">كيف يعمل</a></li>
         </ul>
       </div>
       <div>

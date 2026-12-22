@@ -263,3 +263,11 @@ test('the tools are built and reachable from the index and the sitemap', () => {
   const watch = readFileSync(join(ROOT, 'docs/assets/js/watch.js'), 'utf8');
   assert.ok(!/XMLHttpRequest|sendBeacon/.test(watch), 'the watch list stays in the browser');
 });
+
+test('the typefaces come from the site itself', () => {
+  const css = readFileSync(join(ROOT, 'docs/assets/css/site.css'), 'utf8');
+  const files = [...css.matchAll(/url\("\.\.\/(fonts\/[^"]+)"\)/g)].map((m) => m[1]);
+  assert.ok(files.length > 8);
+  for (const f of files) assert.ok(existsSync(join(ROOT, 'docs/assets', f)), f);
+  for (const f of walk(join(ROOT, 'docs'), ['.html', '.css'])) assert.ok(!/fonts\.(googleapis|gstatic)\.com/.test(readFileSync(f, 'utf8')), `${f} asks another site for a typeface`);
+});
