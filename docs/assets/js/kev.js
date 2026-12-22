@@ -1,5 +1,5 @@
 import { getJSON, esc, html, norm, setParam, idHtml, downloadCsv } from './ui.js';
-import { dateAr, nVuln, iso } from '../engine/arabic.js';
+import { dateAr, nVuln, productAr, productName } from '../engine/arabic.js';
 import { cweAr } from '../engine/cwe.js';
 
 const $ = (id) => document.getElementById(id);
@@ -10,11 +10,11 @@ let all = [], shown = [];
 
 function row(k) {
   const cw = (k.c || []).map(cweAr).find(Boolean);
-  const line = `${cw ? `ثغرة من نوع ${cw.name}` : 'ثغرة'} في ${iso(k.r)} من ${iso(k.v)}، أدرجتها CISA في ${dateAr(k.da)} وحددت لمعالجتها موعدا أقصاه ${dateAr(k.due)}${k.ra ? '، وتستخدمها حملات فدية' : ''}.`;
+  const line = `${cw ? `ثغرة من نوع ${cw.name}` : 'ثغرة'} في ${productAr(k.v, k.r)}، وموعد معالجتها ${dateAr(k.due)}${k.ra ? '، وتستخدمها حملات فدية' : ''}.`;
   return `<li><a class="row" href="/record/?id=${esc(k.i)}">
-<span class="id"><b dir="ltr">${idHtml(k.i)}</b><small>${dateAr(k.da, { year: true })}</small></span>
-<span class="what"><span class="prod"><bdi>${esc(k.r || k.v)}</bdi>${k.r && k.v && k.v !== k.r ? ` <small><bdi>${esc(k.v)}</bdi></small>` : ''}</span><p>${html(line)}<span class="en" dir="ltr">${esc(k.n)}</span></p></span>
-<span class="marks"><span class="kev">مستغلة فعليا</span>${k.ra ? '<span class="sev crit">فدية</span>' : ''}</span>
+<span class="id"><b dir="ltr">${idHtml(k.i)}</b><small>أدرجت في ${dateAr(k.da)}</small></span>
+<span class="what"><span class="prod"><span>${html(productName(k.r || k.v))}</span>${k.r && k.v && k.v !== k.r ? ` <small><bdi>${esc(k.v)}</bdi></small>` : ''}</span><p>${html(line)}<span class="en" dir="ltr">${esc(k.n)}</span></p></span>
+<span class="marks">${k.ra ? '<span class="sev crit">فدية</span>' : ''}</span>
 </a></li>`;
 }
 

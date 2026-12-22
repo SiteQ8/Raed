@@ -54,8 +54,9 @@ async function draw() {
   const slice = list.slice(0, state.shown);
   await materialise(slice);
   $('list').innerHTML = slice.map((x) => rowHtml(x.it)).join('');
-  const where = state.q ? `تطابق «${esc(state.q)}» في آخر ثلاثين يوما` : `نشرت ${dateAr(state.day, { weekday: true })}`;
-  $('count').innerHTML = list.length ? `${nVuln(list.length)} ${where}` : `لا توجد ثغرات ${where} بهذه التصفية، فجرب إزالة بعض الشروط أو اختيار يوم آخر.`;
+  const where = state.q ? `تطابق «<bdi>${esc(state.q)}</bdi>» في آخر ثلاثين يوما` : `نشرت يوم ${dateAr(state.day, { weekday: true })}`;
+  const tip = state.sev.size || state.kev ? ` بهذه التصفية، فجرب إزالة بعض الشروط${state.q ? '' : ' أو اختيار يوم آخر'}` : '';
+  $('count').innerHTML = list.length ? `${nVuln(list.length)} ${where}` : `لا توجد ثغرات ${where}${tip}.`;
   $('more').hidden = list.length <= state.shown;
   $('csv').hidden = !list.length;
   drawDays();

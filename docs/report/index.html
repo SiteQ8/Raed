@@ -49,7 +49,7 @@
   <div class="report-layout">
     <form class="report" id="report" novalidate>
       <fieldset>
-        <legend>أنت</legend>
+        <legend>بياناتك</legend>
         <div class="field"><label for="f-name">الاسم أو الاسم المستعار</label><input id="f-name" name="name" autocomplete="name"><p class="help">يظهر في النشرة وفي سجل CVE وفي قاعة الشرف إن اخترت ذلك.</p></div>
         <div class="field"><label for="f-email">بريدك للتواصل</label><input id="f-email" name="email" type="email" autocomplete="email" dir="ltr"><p class="help">نحتاج إليه إن أرسلت بالبريد، أما الإرسال في GitHub فيكفي فيه حسابك هناك.</p></div>
         <div class="field">
@@ -68,7 +68,7 @@
           <div class="field"><label for="f-product">المنتج أو الخدمة <span class="req">مطلوب</span></label><input id="f-product" name="product" required dir="auto"></div>
         </div>
         <div class="row-2">
-          <div class="field"><label for="f-versions">الإصدارات المصابة <span class="req">مطلوب</span></label><input id="f-versions" name="versions" required dir="ltr" placeholder="2.3.0 to 2.4.0"></div>
+          <div class="field"><label for="f-versions">الإصدارات المصابة <span class="req">مطلوب</span></label><input id="f-versions" name="versions" required dir="auto" placeholder="من 2.3.0 إلى 2.4.0"></div>
           <div class="field"><label for="f-fixed">الإصدار الذي يصلحها إن عرف</label><input id="f-fixed" name="fixed" dir="ltr"></div>
         </div>
         <div class="field"><label for="f-url">رابط المنتج أو الخدمة</label><input id="f-url" name="url" type="url" dir="ltr" placeholder="https://"></div>
@@ -88,7 +88,7 @@
         <div class="field"><label for="f-desc">الوصف <span class="req">مطلوب</span></label><textarea id="f-desc" name="desc" rows="5" required dir="auto" placeholder="أين الثغرة وما سببها"></textarea></div>
         <div class="field"><label for="f-steps">خطوات إظهار الثغرة <span class="req">مطلوب</span></label><textarea id="f-steps" name="steps" rows="6" required dir="auto" placeholder="1. افتح الصفحة...&#10;2. أدخل القيمة...&#10;3. لاحظ أن..."></textarea></div>
         <div class="field"><label for="f-impact">الأثر <span class="req">مطلوب</span></label><textarea id="f-impact" name="impact" rows="3" required dir="auto" placeholder="ما الذي يستطيع المهاجم فعله"></textarea></div>
-        <div class="field"><label for="f-poc">إثبات المفهوم</label><textarea id="f-poc" name="poc" rows="3" dir="ltr" placeholder="Request, payload, or a private link"></textarea><p class="help">لا تضع هنا رابطا عاما لشيفرة استغلال، فالبلاغ خاص حتى يصدر الإصلاح.</p></div>
+        <div class="field"><label for="f-poc">إثبات المفهوم</label><textarea id="f-poc" name="poc" rows="3" dir="auto" placeholder="الطلب أو الحمولة أو رابط خاص"></textarea><p class="help">لا تضع هنا رابطا عاما لشيفرة استغلال، فالبلاغ خاص حتى يصدر الإصلاح.</p></div>
       </fieldset>
 
       <fieldset>
@@ -127,7 +127,7 @@
     <div class="send-ways">
       <div class="way">
         <h3>الإبلاغ الخاص في GitHub</h3>
-        <p>هذه هي الطريقة المفضلة، لأن البلاغ يبقى بينك وبين «رائد» حتى النشر، وتتابعه وتناقشه في الصفحة نفسها.</p>
+        <p>هذه هي الطريقة المفضلة، لأن البلاغ يبقى بينك وبين رائد حتى النشر، وتتابعه وتناقشه في الصفحة نفسها.</p>
         <ol class="gh-steps">
           <li><span>اضغط الزر فتفتح صفحة الإبلاغ الخاص في GitHub وينسخ البلاغ معها، ثم سجل دخولك إن طلب منك</span><a class="btn" id="open-gh" href="https://github.com/SiteQ8/Raed/security/advisories/new" target="_blank" rel="noopener">افتح GitHub</a></li>
           <li><span>انسخ العنوان والصقه في خانة <bdi>Title</bdi></span><button class="btn quiet copy" type="button" data-copy="title">انسخ العنوان</button></li>
@@ -185,7 +185,7 @@
         </ul>
       </div>
     </div>
-    <p class="fine">CVE® علامة تجارية مسجلة لمؤسسة MITRE، وتستخدم سجلات البرنامج وفق <a href="https://www.cve.org/Legal/TermsOfUse" rel="noopener">شروط الاستخدام</a> التي تسمح بنسخها وتوزيعها مع ذكر المصدر، أما الشيفرة فبرخصة MIT.</p>
+    <p class="fine"><bdi>CVE®</bdi> علامة تجارية مسجلة لمؤسسة MITRE، وتستخدم سجلات البرنامج وفق <a href="https://www.cve.org/Legal/TermsOfUse" rel="noopener">شروط الاستخدام</a> التي تسمح بنسخها وتوزيعها مع ذكر المصدر، أما الشيفرة فبرخصة MIT.</p>
   </div>
 </footer>
 <script type="module" src="/assets/js/site.js"></script>

@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { summaryAr, nVuln, vectorAr, epssAr, dateAr } from '../docs/assets/engine/arabic.js';
+import { summaryAr, nVuln, nIn, vectorAr, epssAr, dateAr, productAr } from '../docs/assets/engine/arabic.js';
 import { compact } from '../docs/assets/engine/record.js';
 import { CWE_AR } from '../docs/assets/engine/cwe.js';
 import Ajv from 'ajv';
@@ -94,7 +94,22 @@ test('vectors, dates and EPSS read in Arabic', () => {
   assert.equal(rows[0][1], 'عبر الشبكة');
   assert.ok(rows.length >= 10);
   assert.equal(dateAr('2026-10-25', { weekday: true }), 'الأحد 25 أكتوبر 2026');
-  assert.match(epssAr(0.91, 0.999).replace(/[⁨⁩]/g, ''), /91% وهي ضمن أعلى 1%/);
+  assert.match(epssAr(0.91, 0.999), /91 بالمئة، وهو من أعلى 1 بالمئة بين الثغرات كلها$/);
+  assert.match(epssAr(0.99996, 0.5), /أكثر من 99\.9 بالمئة$/);
+  assert.match(epssAr(0.0004, 0.5), /أقل من 0\.1 بالمئة$/);
+});
+
+test('a product and its vendor read as one Arabic phrase', () => {
+  const plain = (v, r) => productAr(v, r).replace(/[⁨⁩]/g, '');
+  assert.equal(plain('Fortinet', 'FortiOS'), 'FortiOS من Fortinet');
+  assert.equal(plain('Microsoft', 'Multiple Products'), 'عدة منتجات من Microsoft');
+  assert.equal(plain('Cisco', 'Cisco Webex'), 'Cisco Webex');
+  assert.equal(plain('Drupal', 'Core'), 'Drupal Core');
+  assert.equal(plain('Acme', ''), 'منتج من Acme');
+  assert.equal(plain('', 'Backup &amp; Clone &#8211; Free'), 'Backup & Clone \u2013 Free');
+  assert.equal(plain('', 'A &#999999; B'), 'A \u{F423F} B');
+  assert.equal(nIn(2), 'في سجلين');
+  assert.equal(nIn(479), 'في 479 سجلا');
 });
 
 test('every Arabic weakness name has an explanation without a final period', () => {

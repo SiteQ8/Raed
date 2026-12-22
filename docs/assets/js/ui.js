@@ -1,5 +1,5 @@
 // Shared rendering for the browser pages. Mirrors scripts/build.mjs so server and client rows match.
-import { summaryAr, dateAr, SEV_AR, sevClass } from '../engine/arabic.js';
+import { summaryAr, dateAr, SEV_AR, sevClass, productName } from '../engine/arabic.js';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const html = (s) => esc(s).replace(/⁨/g, '<bdi>').replace(/⁩/g, '</bdi>');
@@ -12,7 +12,7 @@ export function sevMark(sv, s) {
 }
 
 export function rowHtml(it) {
-  const prod = it.r || it.v ? `<span class="prod"><bdi>${esc(it.r || it.v)}</bdi>${it.r && it.v && it.v !== it.r ? ` <small><bdi>${esc(it.v)}</bdi></small>` : ''}</span>` : '';
+  const prod = it.r || it.v ? `<span class="prod"><span>${html(productName(it.r || it.v))}</span>${it.r && it.v && it.v !== it.r ? ` <small><bdi>${esc(it.v)}</bdi></small>` : ''}</span>` : '';
   return `<li><a class="row" href="/record/?id=${esc(it.i)}">
 <span class="id"><b dir="ltr">${idHtml(it.i)}</b><small>${dateAr(it.p, { year: false })}</small></span>
 <span class="what">${prod}<p>${html(summaryAr(it))}</p></span>

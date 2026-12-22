@@ -3,7 +3,7 @@
 
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
-import { nVuln, dateAr, iso } from '../docs/assets/engine/arabic.js';
+import { nVuln, nIn, dateAr, iso, pctAr } from '../docs/assets/engine/arabic.js';
 import { cweAr } from '../docs/assets/engine/cwe.js';
 
 const ROOT = new URL('..', import.meta.url).pathname;
@@ -36,17 +36,18 @@ function wordsAr(w) {
   const lineAr = `في الأسبوع من ${dateAr(w.from, { year: false })} إلى ${dateAr(w.to)} نشرت ${w.total === 2 ? 'ثغرتان جديدتان' : `${nVuln(w.total)} جديدة`}، منها ${num(w.sev.CRITICAL)} حرجة و${num(w.sev.HIGH)} عالية الخطورة، ${w.kevAdded.length ? `وأضيفت إلى قائمة الثغرات المستغلة فعليا ${nVuln(w.kevAdded.length)}` : 'ولم يضف شيء إلى قائمة الثغرات المستغلة فعليا'}.`;
   const p = [];
   const pct = w.total ? Math.round(((w.sev.CRITICAL + w.sev.HIGH) / w.total) * 100) : 0;
-  p.push(`الثغرات الحرجة والعالية ${iso(pct + '%')} من سجلات الأسبوع${w.unscored ? `، وبقيت ${nVuln(w.unscored)} دون تقييم للخطورة حتى صدور النشرة` : ''}.`);
+  p.push(`كانت ${pct} بالمئة من سجلات الأسبوع حرجة أو عالية الخطورة${w.unscored ? `، وبقيت ${nVuln(w.unscored)} دون تقييم للخطورة حتى صدور النشرة` : ''}.`);
   const [c1, c2] = w.cwe;
-  if (c1) p.push(`وأكثر أنواع الضعف تكرارا ${name(c1[0])} بعدد ${num(c1[1])}${c2 ? `، ثم ${name(c2[0])} بعدد ${num(c2[1])}` : ''}.`);
+  if (c1) p.push(`وأكثر أنواع الضعف تكرارا ${name(c1[0])} ${nIn(c1[1])}${c2 ? `، ثم ${name(c2[0])} ${nIn(c2[1])}` : ''}.`);
   const [v1, v2] = w.vendors;
-  if (v1) p.push(`وأكثر الموردين ورودا في السجلات ${iso(v1[0])} بعدد ${num(v1[1])}${v2 ? `، يليه ${iso(v2[0])} بعدد ${num(v2[1])}` : ''}.`);
+  if (v1 && v2 && v1[1] === v2[1]) p.push(`وأكثر الموردين ورودا ${iso(v1[0])} و${iso(v2[0])}، وقد ورد كل منهما ${nIn(v1[1])}.`);
+  else if (v1) p.push(`وأكثر الموردين ورودا ${iso(v1[0])} ${nIn(v1[1])}${v2 ? `، ثم ${iso(v2[0])} ${nIn(v2[1])}` : ''}.`);
   if (w.kevAdded.length) {
     const ra = w.kevAdded.filter((k) => k.ra).length;
-    p.push(`وأدرجت CISA خلال الأسبوع ${nVuln(w.kevAdded.length)} في قائمتها للثغرات المستغلة فعليا${ra ? `، ${ra === 1 ? 'واحدة منها يعرف استخدامها' : ra === 2 ? 'اثنتان منها يعرف استخدامهما' : `${ra} منها يعرف استخدامها`} في حملات الفدية` : ''}، فتقدم معالجتها على غيرها.`);
+    p.push(`وأضافت CISA إلى قائمتها للثغرات المستغلة فعليا ${nVuln(w.kevAdded.length)}${ra ? `، ${ra === 1 ? 'واحدة منها تستخدمها' : ra === 2 ? 'اثنتان منها تستخدمهما' : `${ra} منها تستخدمها`} حملات الفدية` : ''}، ومعالجتها مقدمة على غيرها.`);
   }
   const e = w.epssTop[0];
-  if (e) p.push(`وأعلى ثغرات الأسبوع احتمالا للاستغلال بحسب نظام EPSS هي ${iso(e.i)} باحتمال ${iso(String(Number((e.e * 100).toFixed(1))) + '%')} خلال الثلاثين يوما المقبلة.`);
+  if (e) p.push(`والأرجح استغلالا بحسب نظام EPSS هي ${iso(e.i)} باحتمال ${e.e > 0.999 ? 'يفوق 99.9' : e.e < 0.001 ? 'يقل عن 0.1' : `يبلغ ${pctAr(e.e)}`} بالمئة خلال ثلاثين يوما.`);
   return { titleAr: `الأسبوع ${w.w} من ${w.y}`, lineAr, paragraphsAr: p };
 }
 

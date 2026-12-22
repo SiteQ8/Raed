@@ -11,7 +11,7 @@
     "cveMetadata": {
       "cveId": "CVE-2026-0000",
       "assignerOrgId": "00000000-0000-4000-8000-000000000000",
-      "assignerShortName": "raed",
+      "assignerShortName": "example",
       "state": "PUBLISHED",
       "datePublished": "2026-01-01T00:00:00.000Z"
     },
@@ -19,7 +19,7 @@
       "cna": {
         "providerMetadata": {
           "orgId": "00000000-0000-4000-8000-000000000000",
-          "shortName": "raed"
+          "shortName": "example"
         },
         "title": "SQL injection in the search page of Example Product",
         "descriptions": [

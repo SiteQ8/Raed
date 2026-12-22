@@ -8,12 +8,12 @@
 | بريد المبلغ | لا ينشر | نعم |
 | المورد | `affected[].vendor` | نعم |
 | المنتج | `affected[].product` | نعم |
-| الإصدارات المصابة وأول إصدار يصلحها | `affected[].versions[]` | نعم |
+| الإصدارات المصابة وأول إصدار يصلحها | <code dir="ltr">affected[].versions[]</code> | نعم |
 | نوع الضعف إن عرف | `problemTypes[].descriptions[].cweId` | لا |
-| وصف الثغرة وطريقة استغلالها | `descriptions[]` | نعم |
-| الأثر | `impacts[]` و`metrics[]` | نعم |
+| وصف الثغرة وطريقة استغلالها | <code dir="ltr">descriptions[]</code> | نعم |
+| الأثر | <code dir="ltr">impacts[]</code> و<code dir="ltr">metrics[]</code> | نعم |
 | خطوات إظهار الثغرة وإثبات المفهوم | لا ينشر قبل الإصلاح | نعم |
-| مراجع عامة إن وجدت | `references[]` | لا |
+| مراجع عامة إن وجدت | <code dir="ltr">references[]</code> | لا |
 | هل الثغرة معلنة أو مستغلة فعليا | يحدد موعد النشر | نعم |
 
 ## صيغة بريد مقترحة

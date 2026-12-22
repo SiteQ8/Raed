@@ -24,13 +24,15 @@ export const COUNTRY_AR = {
   Colombia: 'كولومبيا', Vietnam: 'فيتنام', Estonia: 'إستونيا', Latvia: 'لاتفيا', Poland: 'بولندا',
   'Dominican Republic': 'جمهورية الدومينيكان', Greece: 'اليونان', Lithuania: 'ليتوانيا', Hungary: 'المجر',
   Uzbekistan: 'أوزبكستان', Luxembourg: 'لوكسمبورغ', Portugal: 'البرتغال', Malaysia: 'ماليزيا', Thailand: 'تايلاند',
-  Indonesia: 'إندونيسيا', Mexico: 'المكسيك', Argentina: 'الأرجنتين', Chile: 'تشيلي', Ukraine: 'أوكرانيا',
-  Slovenia: 'سلوفينيا', Croatia: 'كرواتيا', Bulgaria: 'بلغاريا', Serbia: 'صربيا', Philippines: 'الفلبين', 'n/a': 'غير محدد',
+  Indonesia: 'إندونيسيا', Bangladesh: 'بنغلاديش', Mexico: 'المكسيك', Argentina: 'الأرجنتين', Chile: 'تشيلي', Ukraine: 'أوكرانيا',
+  Slovenia: 'سلوفينيا', Croatia: 'كرواتيا', Bulgaria: 'بلغاريا', Serbia: 'صربيا', Philippines: 'الفلبين', 'n/a': 'غير محددة',
 };
 
 export const TYPE_AR = {
   Vendor: 'مورد', 'Open Source': 'مشروع بشيفرة منشورة', Researcher: 'باحثون', 'Bug Bounty Provider': 'منصة مكافآت الثغرات',
-  'CERT': 'فريق استجابة للطوارئ', 'Hosted Service': 'خدمة مستضافة', Consultancy: 'استشارات', 'Vulnerability Coordinator': 'منسق ثغرات',
+  CERT: 'فريق استجابة للحوادث', 'Hosted Service': 'خدمة مستضافة', Consultancy: 'استشارات', 'Vulnerability Coordinator': 'منسق ثغرات',
+  Consortium: 'اتحاد مؤسسات', 'AI Researcher (Frontier AI Researcher CVE Numbering Authorities (CNAs) Pilot)': 'باحثون بالذكاء الاصطناعي، برنامج تجريبي',
+  'N/A': 'غير محدد',
 };
 
 // Some CNAs write their scope with HTML and entities; the site shows it as plain text.

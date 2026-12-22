@@ -8,7 +8,7 @@
 
 **تاريخ النشر:** {DATE}
 **المنتج:** {PRODUCT}
-**الإصدارات المصابة:** من {VERSION_FROM} حتى ما قبل {VERSION_FIXED}
+**الإصدارات المصابة:** من {VERSION_FROM} إلى ما قبل {VERSION_FIXED}
 **الإصدار الذي يصلح الثغرة:** {VERSION_FIXED}
 **نوع الضعف:** {CWE_ID} ({CWE_NAME_AR})
 **تقييم الخطورة:** {CVSS_SCORE} ({SEVERITY_AR})، والمتجه `{CVSS_VECTOR}`
@@ -38,14 +38,30 @@
 
 ## {CVE_ID}: {TITLE}
 
-**Published:** {DATE} · **Product:** {PRODUCT} · **Affected:** {VERSION_FROM} to before {VERSION_FIXED} · **Fixed in:** {VERSION_FIXED} · **CWE:** {CWE_ID} · **CVSS:** {CVSS_SCORE} `{CVSS_VECTOR}`
+**Published:** {DATE}
+**Product:** {PRODUCT}
+**Affected versions:** from {VERSION_FROM}, before {VERSION_FIXED}
+**Fixed in:** {VERSION_FIXED}
+**Weakness:** {CWE_ID} ({CWE_NAME})
+**Severity:** {CVSS_SCORE} ({SEVERITY}), vector `{CVSS_VECTOR}`
 
-**Description.** {DESCRIPTION}
+### Description
 
-**Impact.** {IMPACT}
+{DESCRIPTION}
 
-**Remediation.** Upgrade to {VERSION_FIXED} or later. If you cannot upgrade, {WORKAROUND}.
+### Impact
 
-**Credit.** {CREDIT}
+{IMPACT}
 
-**References.** https://www.cve.org/CVERecord?id={CVE_ID}
+### Remediation
+
+Upgrade {PRODUCT} to {VERSION_FIXED} or later. If you cannot upgrade yet, {WORKAROUND}.
+
+### Credit
+
+{CREDIT}
+
+### References
+
+- CVE record: https://www.cve.org/CVERecord?id={CVE_ID}
+- {OTHER_REFERENCES}

@@ -1,10 +1,10 @@
-<!-- {"title":"الثغرات المستغلة فعليا","desc":"قائمة الثغرات التي ثبت استغلالها في هجمات حقيقية كما تنشرها وكالة CISA، بالعربية مع تاريخ الإدراج والمهلة واستخدامها في حملات الفدية.","path":"/kev/","nav":"kev","scripts":["/assets/js/kev.js"]} -->
+<!-- {"title":"الثغرات المستغلة فعليا","desc":"قائمة الثغرات التي ثبت استغلالها في هجمات حقيقية كما تنشرها وكالة CISA، بالعربية مع تاريخ إدراج كل منها وموعد معالجتها واستخدامها في حملات الفدية.","path":"/kev/","nav":"kev","scripts":["/assets/js/kev.js"]} -->
 <div class="wrap">
   <header class="head">
     <h1>الثغرات المستغلة فعليا</h1>
-    <p class="lead">تنشر وكالة الأمن السيبراني وأمن البنية التحتية الأمريكية CISA قائمة بالثغرات التي ثبت أن المهاجمين يستغلونها، وفيها اليوم {{kev_total}} ثغرة، لذلك هي أول ما ينبغي أن تعالجه أي مؤسسة.</p>
+    <p class="lead">تنشر وكالة الأمن السيبراني وأمن البنية التحتية الأمريكية CISA قائمة بالثغرات التي ثبت أن المهاجمين يستغلونها، وفيها اليوم {{kev_total}} ثغرة هي أول ما ينبغي أن تعالجه أي مؤسسة.</p>
   </header>
-  <div class="notice">تلزم CISA الجهات الاتحادية الأمريكية بمعالجة كل ثغرة قبل موعدها، أما المؤسسات في المنطقة فترتب بها ما تعالجه أولا، وتعني عبارة «تستخدمها حملات فدية» أن الوكالة رصدت استغلالها في هجمات فدية معروفة.</div>
+  <div class="notice">تحدد CISA موعدا لمعالجة كل ثغرة وتلزم به الجهات الاتحادية الأمريكية، أما المؤسسات في المنطقة فترتب به ما تعالجه أولا، وتعني عبارة «تستخدمها حملات فدية» أن الوكالة رصدت استغلالها في هجمات فدية معروفة.</div>
   <div class="filters">
     <input type="search" id="q" placeholder="ابحث بالمورد أو المنتج أو الرقم" dir="auto" aria-label="بحث">
     <div class="chips" role="group" aria-label="تصفية">
@@ -12,7 +12,7 @@
       <button class="chip" type="button" data-f="y" aria-pressed="false">أضيفت هذا العام</button>
     </div>
   </div>
-  <div class="count-row"><p class="count-line" id="count" aria-live="polite">يجري تحميل القائمة</p><button class="btn quiet small" type="button" id="csv" hidden>نزل القائمة CSV</button></div>
+  <div class="count-row"><p class="count-line" id="count" aria-live="polite">يجري تحميل القائمة</p><button class="btn quiet small" type="button" id="csv" hidden>نزل القائمة بصيغة CSV</button></div>
   <ul class="reg" id="list"></ul>
   <div class="more"><button class="btn quiet" type="button" id="more" hidden>اعرض المزيد</button></div>
 </div>

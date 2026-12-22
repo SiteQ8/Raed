@@ -1,5 +1,5 @@
 import { detail } from '../engine/record.js';
-import { summaryAr, dateAr, timeAr, countAr, SEV_AR, sevClass, vectorAr, epssAr, versionsAr, SSVC_X, SSVC_A, SSVC_T, iso } from '../engine/arabic.js';
+import { summaryAr, dateAr, timeAr, countAr, SEV_AR, sevClass, vectorAr, epssAr, versionsAr, SSVC_X, SSVC_A, SSVC_T, productName, plainName } from '../engine/arabic.js';
 import { cweAr } from '../engine/cwe.js';
 import { esc, html, sevMark, getJSON, idHtml, copyText, watchTerms, saveWatch, norm } from './ui.js';
 
@@ -25,7 +25,7 @@ function refTags(tags) {
   }
   return out;
 }
-const CREDIT_AR = { finder: 'اكتشفها', reporter: 'أبلغ عنها', analyst: 'حللها', coordinator: 'نسق الإفصاح', 'remediation developer': 'طور الإصلاح', 'remediation reviewer': 'راجع الإصلاح', 'remediation verifier': 'تحقق من الإصلاح', tool: 'أداة', sponsor: 'راع', other: 'أخرى' };
+const CREDIT_AR = { finder: 'اكتشفها', reporter: 'أبلغ عنها', analyst: 'حللها', coordinator: 'نسق الإفصاح', 'remediation developer': 'طور الإصلاح', 'remediation reviewer': 'راجع الإصلاح', 'remediation verifier': 'تحقق من الإصلاح', tool: 'أداة', sponsor: 'دعم العمل', other: 'دور آخر' };
 const SRC_AR = (s) => (s === 'cna' ? 'جهة الترقيم' : /cisa/i.test(s) ? 'وكالة CISA' : s);
 
 async function fetchRecord(cve) {
@@ -55,7 +55,7 @@ function panelScore(d) {
   const rows = vectorAr(d.vec).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
   const others = d.metrics.filter((m) => !(m.v === d.cv && m.src === d.cs && m.score === d.s));
   return `<div class="panel"><h3>الخطورة</h3>
-<div class="score ${cls}"><b>${Number(d.s).toFixed(1)}</b><span>${SEV_AR[d.sv] || ''} من 10</span></div>
+<div class="score ${cls}"><b>${Number(d.s).toFixed(1)}</b><span>من 10${SEV_AR[d.sv] ? `، ${SEV_AR[d.sv]}` : ''}</span></div>
 <div class="meter" style="--c:var(--${cls === 'med' ? 'med' : cls})"><i style="width:${d.s * 10}%;background:var(--${cls})"></i></div>
 <p class="count-line">تقييم CVSS ${esc(d.cv)} بحسب ${esc(SRC_AR(d.cs))}</p>
 <dl class="facts">${rows}</dl>
@@ -73,9 +73,9 @@ function panelExploit(d, ep, kev) {
   }
   if (ep) {
     parts.push(`<div class="panel"><h3>احتمال الاستغلال</h3>
-<div class="score"><b style="--c:var(--sea);color:var(--sea)">${ep.e * 100 < 0.1 ? '&lt;0.1' : (ep.e * 100).toFixed(ep.e < 0.1 ? 1 : 0)}%</b></div>
-<div class="meter"><i style="width:${Math.max(1, ep.ep * 100)}%;background:var(--sea)"></i></div>
-<p style="margin:0;font-size:15px;color:var(--ink-2)">${html(epssAr(ep.e, ep.ep))}، بحسب نظام EPSS بتاريخ ${dateAr(ep.date)}.</p></div>`);
+<div class="score"><b style="--c:var(--sea);color:var(--sea)">${ep.e < 0.001 ? '&lt;0.1' : ep.e > 0.999 ? '&gt;99.9' : Number((ep.e * 100).toFixed(1))}%</b></div>
+<div class="meter"><i style="width:${Math.max(1, ep.e * 100)}%;background:var(--sea)"></i></div>
+<p style="margin:0;font-size:15px;color:var(--ink-2)">${html(epssAr(ep.e, ep.ep))}، بحسب نظام EPSS في ${dateAr(ep.date)}.</p></div>`);
   }
   if (d.x) {
     parts.push(`<div class="panel"><h3>تقدير CISA</h3><dl class="facts">
@@ -96,10 +96,16 @@ function affectedTable(d) {
     const shown = vs.filter((v) => v.status === 'affected').slice(0, 6);
     const unaffected = vs.filter((v) => v.status === 'unaffected').slice(0, 3);
     const prodName = a.product && a.product !== 'n/a' ? a.product : '';
+    // Versions the record does not list take its default status, so a product may be listed only to say that it is safe.
+    const named = (a.versions || []).some((v) => v.status === 'affected');
+    const bad = shown.map((v) => html(v.range)).join('<br>')
+      || (a.defaultStatus === 'affected' ? (unaffected.length ? 'كل ما سواها' : 'كل الإصدارات') : a.defaultStatus === 'unaffected' && !named ? 'لا يوجد' : 'لم تذكر');
+    const safe = unaffected.map((v) => html(v.range)).join('<br>')
+      || (a.defaultStatus === 'unaffected' && shown.length ? 'كل ما سواها' : a.defaultStatus === 'unaffected' && !named ? 'كل الإصدارات' : '<span style="color:var(--muted)">لم تذكر</span>');
     if (!prodName && !shown.length && !unaffected.length) continue;
-    rows.push(`<tr><td><bdi>${esc(prodName || 'لم يحدد')}</bdi>${a.vendor && a.vendor !== 'n/a' ? `<br><small style="color:var(--muted)"><bdi>${esc(a.vendor)}</bdi></small>` : ''}</td>
-<td>${shown.map((v) => html(v.range)).join('<br>') || (a.defaultStatus === 'affected' ? 'كل الإصدارات' : 'لم تذكر')}${vs.length > shown.length + unaffected.length ? '<br><small style="color:var(--muted)">وإصدارات أخرى في السجل الأصلي</small>' : ''}</td>
-<td>${unaffected.map((v) => html(v.range)).join('<br>') || '<span style="color:var(--muted)">لم تذكر</span>'}</td></tr>`);
+    rows.push(`<tr><td><bdi>${esc(plainName(prodName) || 'لم يحدد')}</bdi>${a.vendor && a.vendor !== 'n/a' ? `<br><small style="color:var(--muted)"><bdi>${esc(a.vendor)}</bdi></small>` : ''}</td>
+<td>${bad}${vs.length > shown.length + unaffected.length ? '<br><small style="color:var(--muted)">وإصدارات أخرى في السجل الأصلي</small>' : ''}</td>
+<td>${safe}</td></tr>`);
   }
   if (!rows.length) return '';
   return `<h2>المنتجات والإصدارات</h2><div style="overflow-x:auto"><table class="t"><thead><tr><th scope="col">المنتج</th><th scope="col">الإصدارات المصابة</th><th scope="col">غير المصابة</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>${d.affected.length > 40 ? `<p class="count-line">يذكر السجل ${countAr(d.affected.length, { plural: 'منتجات', acc: 'منتجا', gen: 'منتج' })}، والقائمة كاملة في السجل الأصلي.</p>` : ''}`;
@@ -117,14 +123,14 @@ function cweBlock(d) {
 
 function render(d, kev, ep) {
   const it = { ...d, k: kev?.da };
-  const title = `${d.i}${d.r ? ' في ' + d.r : ''}`;
+  const title = `${d.i}${d.r ? ' في ' + plainName(d.r) : ''}`;
   document.title = `${title} | رائد`;
   document.querySelector('meta[name="description"]')?.setAttribute('content', summaryAr(it).replace(/[⁨⁩]/g, ''));
   const stateMark = d.st === 'REJECTED' ? '<span class="sev crit">مرفوض</span>' : d.st === 'RESERVED' ? '<span class="sev na">محجوز</span>' : sevMark(d.sv, d.s);
   box.innerHTML = `
 <header class="rec-head">
   <h1 class="cve">${idHtml(d.i)}</h1>
-  <div class="state">${stateMark}${kev ? '<span class="kev">مستغلة فعليا</span>' : ''}${d.r || d.v ? `<span class="prod-line"><bdi>${esc(d.r || d.v)}</bdi>${d.r && d.v && d.v !== d.r ? ` <small><bdi>${esc(d.v)}</bdi></small>` : ''}</span>` : ''}</div>
+  <div class="state">${stateMark}${kev ? '<span class="kev">مستغلة فعليا</span>' : ''}${d.r || d.v ? `<span class="prod-line">${html(productName(d.r || d.v))}${d.r && d.v && d.v !== d.r ? ` <small><bdi>${esc(d.v)}</bdi></small>` : ''}</span>` : ''}</div>
   <p class="summary">${html(summaryAr(it))}</p>
   <div class="rec-actions">
     <button class="btn quiet small" type="button" id="copy-sum">انسخ الخلاصة</button>
@@ -142,7 +148,7 @@ function render(d, kev, ep) {
     ${cweBlock(d)}
     ${affectedTable(d)}
     ${d.solutions || d.workarounds ? `<h2>الإصلاح والتخفيف</h2>${d.solutions ? `<p class="label">الحل كما نشرته جهة الترقيم</p><div class="original">${esc(d.solutions)}</div>` : ''}${d.workarounds ? `<p class="label">التخفيف المؤقت</p><div class="original">${esc(d.workarounds)}</div>` : ''}` : ''}
-    ${d.refs.length ? `<h2>المراجع</h2><ul class="refs">${d.refs.slice(0, 60).map((r) => `<li><a href="${esc(r.url)}" rel="noopener nofollow">${esc(r.url)}</a>${refTags(r.tags).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</li>`).join('')}</ul>` : ''}
+    ${d.refs.length ? `<h2>المراجع</h2><ul class="refs">${d.refs.slice(0, 60).map((r) => `<li><a href="${esc(r.url)}" rel="noopener nofollow">${esc(r.url)}</a>${refTags(r.tags).map((t) => ` <span class="tag">${esc(t)}</span>`).join('')}</li>`).join('')}</ul>` : ''}
     ${d.credits.length ? `<h2>الشكر</h2><ul class="refs">${d.credits.map((c) => `<li><bdi>${esc(c.who)}</bdi> <span class="tag">${esc(CREDIT_AR[c.type] || c.type)}</span></li>`).join('')}</ul>` : ''}
   </div>
   <aside>
@@ -183,7 +189,7 @@ async function main() {
   document.getElementById('q').value = id;
   status.textContent = `يجري جلب السجل ${id} من خدمة CVE الرسمية.`;
   const [rec, kevShard, ep] = await Promise.all([fetchRecord(id), (Number(id.slice(4, 8)) <= new Date().getUTCFullYear() ? getJSON(`/data/kev/${id.slice(4, 8)}.json`).catch(() => ({})) : Promise.resolve({})), epss(id)]);
-  if (!rec) { status.textContent = `لم نجد السجل ${id} في قائمة CVE، فتأكد من الرقم، لأنه قد يكون محجوزا ولم ينشر سجله بعد.`; return; }
+  if (!rec) { status.textContent = `لم نجد السجل ${id} في قائمة CVE، فتأكد من الرقم، فإن كان صحيحا فقد يكون محجوزا ولم ينشر سجله بعد.`; return; }
   const d = detail(rec);
   const kev = kevShard[id] || null;
   render(d, kev, ep);

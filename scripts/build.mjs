@@ -5,7 +5,7 @@
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
-import { summaryAr, dateAr, timeAr, kwDay, nVuln, nRecord, countAr, SEV_AR, sevClass, iso } from '../docs/assets/engine/arabic.js';
+import { summaryAr, dateAr, timeAr, kwDay, nVuln, countAr, SEV_AR, sevClass, productAr, productName } from '../docs/assets/engine/arabic.js';
 import { cweAr } from '../docs/assets/engine/cwe.js';
 import { detail } from '../docs/assets/engine/record.js';
 import { loadAdvisories, descriptionIn, STATUS_AR } from './lib/advisories.mjs';
@@ -124,7 +124,7 @@ ${body}
         </ul>
       </div>
     </div>
-    <p class="fine">CVE® علامة تجارية مسجلة لمؤسسة MITRE، وتستخدم سجلات البرنامج وفق <a href="https://www.cve.org/Legal/TermsOfUse" rel="noopener">شروط الاستخدام</a> التي تسمح بنسخها وتوزيعها مع ذكر المصدر، أما الشيفرة فبرخصة MIT.</p>
+    <p class="fine"><bdi>CVE®</bdi> علامة تجارية مسجلة لمؤسسة MITRE، وتستخدم سجلات البرنامج وفق <a href="https://www.cve.org/Legal/TermsOfUse" rel="noopener">شروط الاستخدام</a> التي تسمح بنسخها وتوزيعها مع ذكر المصدر، أما الشيفرة فبرخصة MIT.</p>
   </div>
 </footer>
 <script type="module" src="/assets/js/site.js"></script>
@@ -140,7 +140,7 @@ export function sevMark(sv, s) {
 }
 
 export function rowHtml(it) {
-  const prod = it.r || it.v ? `<span class="prod"><bdi>${esc(it.r || it.v)}</bdi>${it.r && it.v && it.v !== it.r ? ` <small><bdi>${esc(it.v)}</bdi></small>` : ''}</span>` : '';
+  const prod = it.r || it.v ? `<span class="prod"><span>${html(productName(it.r || it.v))}</span>${it.r && it.v && it.v !== it.r ? ` <small><bdi>${esc(it.v)}</bdi></small>` : ''}</span>` : '';
   return `<li><a class="row" href="/record/?id=${it.i}">
 <span class="id"><b dir="ltr">${idHtml(it.i)}</b><small>${dateAr(it.p, { year: false })}</small></span>
 <span class="what">${prod}<p>${html(summaryAr(it))}</p></span>
@@ -192,7 +192,8 @@ async function main() {
   const last24 = [...dayItems, ...prevItems].filter((x) => !x.st && x.p >= since).length;
   const advisories = await loadAdvisories();
   const hall = await readJSON(join(DATA, 'hall-of-fame.json'), []);
-  const ctx = { index, kev, days, newest, weeks, latestDay, last24, advisories, hall };
+  const digests = await Promise.all(weeks.map((w) => readJSON(join(DATA, 'weeks', `${w.id}.json`))));
+  const ctx = { index, kev, days, newest, weeks, digests: digests.filter(Boolean), latestDay, last24, advisories, hall };
 
   const pages = await loadPages();
   // The notice of a first visit and the tour of the home page.
@@ -223,13 +224,11 @@ async function main() {
   }
 
   // Weekly digest pages.
-  for (const w of weeks) {
-    const data = await readJSON(join(DATA, 'weeks', `${w.id}.json`));
-    if (!data) continue;
-    await writePage(`/week/${w.id}/`, layout({
-      title: `النشرة الأسبوعية ${data.titleAr}`,
+  for (const data of ctx.digests) {
+    await writePage(`/week/${data.id}/`, layout({
+      title: `النشرة الأسبوعية: ${data.titleAr}`,
       desc: data.lineAr,
-      path: `/week/${w.id}/`,
+      path: `/week/${data.id}/`,
       nav: 'week',
       body: docLayout(weekBody(data), [WEEK_RAIL]),
     }));
@@ -287,10 +286,18 @@ function wallHtml(days) {
     const add = (count, cls) => { for (let k = 0; k < Math.round(count / per); k++) ticks.push(`<i class="${cls}" style="--n:${n++}"></i>`); };
     add(d.c, 'crit'); add(d.h, 'high'); add(d.m, 'med'); add(d.l, 'low');
     add(Math.max(0, d.n - d.c - d.h - d.m - d.l), 'na');
-    const label = `${dateAr(d.d, { weekday: true })}: ${nVuln(d.n)}، منها ${d.c} حرجة و${d.h} عالية`;
+    const label = `${dateAr(d.d, { weekday: true })}: ${nVuln(d.n)}، منها ${d.c.toLocaleString('en-US')} حرجة و${d.h.toLocaleString('en-US')} عالية`;
     return `<a class="col" href="/latest/?day=${d.d}" title="${esc(label)}" aria-label="${esc(label)}">${ticks.join('')}</a>`;
   });
   return { html: cols.join(''), per, first: asc[0]?.d, last: asc[asc.length - 1]?.d, count: asc.length };
+}
+
+// The archive as a table: the figures of each week in one line instead of the same sentence twelve times.
+function weekRow(w) {
+  const n = (label, x) => `<td class="num" data-label="${label}">${x.toLocaleString('en-US')}</td>`;
+  const same = w.from.slice(0, 7) === w.to.slice(0, 7);
+  const span = `${same ? Number(w.from.slice(8)) : dateAr(w.from, { year: false })} إلى ${dateAr(w.to, { year: false })}`;
+  return `<tr><th scope="row"><a href="/week/${w.id}/">${esc(w.titleAr)}</a></th><td>${span}</td>${n('الثغرات', w.total)}${n('الحرجة', w.sev.CRITICAL)}${n('العالية', w.sev.HIGH)}${n('ثبت استغلالها', w.kevAdded.length)}</tr>`;
 }
 
 async function fill(body, ctx) {
@@ -307,9 +314,9 @@ async function fill(body, ctx) {
     '{{window_n}}': (index.total || 0).toLocaleString('en-US'),
     '{{kev_total}}': kev.length.toLocaleString('en-US'),
     '{{newest_rows}}': newest.map(rowHtml).join('\n'),
-    '{{kev_side}}': kev.slice(0, 6).map((k) => `<li><a class="cve" dir="ltr" href="/record/?id=${k.i}">${idHtml(k.i)}</a><p>${html(`${iso(k.r)} من ${iso(k.v)}`)}</p><span class="meta">أدرجت في ${dateAr(k.da)}${k.ra ? ' وتستخدمها حملات فدية' : ''}</span></li>`).join(''),
+    '{{kev_side}}': kev.slice(0, 6).map((k) => `<li><a class="cve" dir="ltr" href="/record/?id=${k.i}">${idHtml(k.i)}</a><p>${html(productAr(k.v, k.r))}</p><span class="meta">أدرجت في ${dateAr(k.da)}${k.ra ? ' وتستخدمها حملات فدية' : ''}</span></li>`).join(''),
     '{{week_link}}': weeks[0] ? `<a href="/week/${weeks[0].id}/">${esc(weeks[0].titleAr)}</a>` : '',
-    '{{weeks_list}}': weeks.map((w) => `<li><a href="/week/${w.id}/">${esc(w.titleAr)}</a><p>${esc(w.lineAr)}</p></li>`).join('') || '<li><p>تصدر أول نشرة يوم الأحد.</p></li>',
+    '{{weeks_rows}}': ctx.digests.map(weekRow).join('\n'),
     '{{latest_day}}': latestDay || '',
     '{{advisories_n}}': String(ctx.advisories.length),
     '{{hall_list}}': ctx.hall.length
@@ -355,16 +362,16 @@ ${sevs.map(([s, n]) => `<div><b class="num">${n.toLocaleString('en-US')}</b><spa
 <div><b class="num">${w.kevAdded.length}</b><span>أضيفت إلى قائمة الثغرات المستغلة فعليا</span></div>
 </div>
 <div class="prose">${w.paragraphsAr.map((p) => `<p>${html(p).replace(/CVE-\d{4}-\d{4,}/g, (m) => `<span class="cid">${m}</span>`)}</p>`).join('')}</div>
-${w.kevAdded.length ? `<h2>ما أضيف إلى قائمة الثغرات المستغلة فعليا</h2><ul class="side-list">${w.kevAdded.map((k) => `<li><a class="cve" dir="ltr" href="/record/?id=${k.i}">${idHtml(k.i)}</a><p>${html(`${iso(k.r)} من ${iso(k.v)}`)}</p><span class="meta">أدرجت في ${dateAr(k.da)} وموعد المعالجة للجهات الاتحادية الأمريكية ${dateAr(k.due)}${k.ra ? ' وتستخدمها حملات فدية' : ''}</span></li>`).join('')}</ul>` : ''}
+${w.kevAdded.length ? `<h2>ما أضيف إلى قائمة الثغرات المستغلة فعليا</h2><ul class="side-list">${w.kevAdded.map((k) => `<li><a class="cve" dir="ltr" href="/record/?id=${k.i}">${idHtml(k.i)}</a><p>${html(productAr(k.v, k.r))}</p><span class="meta">أدرجت في ${dateAr(k.da, { year: false })}، وموعد معالجتها ${dateAr(k.due, { year: k.due.slice(0, 4) !== w.to.slice(0, 4) })}${k.ra ? '، وتستخدمها حملات فدية' : ''}</span></li>`).join('')}</ul><p class="count-line">الموعد هو ما حددته CISA للجهات الاتحادية الأمريكية.</p>` : ''}
 <h2>أخطر ما نشر هذا الأسبوع</h2>
 <ul class="reg">${w.top.map(rowHtml).join('\n')}</ul>
-<h2>الأعلى احتمالا للاستغلال</h2>
+<h2>الأرجح استغلالا</h2>
 <ul class="reg">${w.epssTop.map(rowHtml).join('\n')}</ul>
 <div class="cols-2">
-<div><h2>أكثر أنواع الضعف</h2><ul class="bars">${w.cwe.map(([k, v]) => `<li><span>${esc(cweAr(k)?.name || k)}</span><span class="num">${v}</span><span class="bar"><i style="width:${Math.round((v / w.cwe[0][1]) * 100)}%"></i></span></li>`).join('')}</ul></div>
-<div><h2>الموردون الأكثر ورودا</h2><ul class="bars">${w.vendors.map(([k, v]) => `<li><span><bdi>${esc(k)}</bdi></span><span class="num">${v}</span><span class="bar"><i style="width:${Math.round((v / w.vendors[0][1]) * 100)}%"></i></span></li>`).join('')}</ul></div>
+<div><h2>أكثر أنواع الضعف</h2><ul class="bars">${w.cwe.map(([k, v]) => `<li><span>${esc(cweAr(k)?.name || k)}</span><span class="num">${v.toLocaleString('en-US')}</span><span class="bar"><i style="width:${Math.round((v / w.cwe[0][1]) * 100)}%"></i></span></li>`).join('')}</ul></div>
+<div><h2>الموردون الأكثر ورودا</h2><ul class="bars">${w.vendors.map(([k, v]) => `<li><span><bdi>${esc(k)}</bdi></span><span class="num">${v.toLocaleString('en-US')}</span><span class="bar"><i style="width:${Math.round((v / w.vendors[0][1]) * 100)}%"></i></span></li>`).join('')}</ul></div>
 </div>
-<p class="count-line">البيانات حتى ${dateAr(w.generated)} وتشمل السجلات المنشورة من ${dateAr(w.from)} إلى ${dateAr(w.to)}.</p>
+<p class="count-line">الأعداد كما كانت في ${dateAr(w.generated)}.</p>
 </div>`;
 }
 
@@ -373,7 +380,7 @@ function advisoryBody(adv) {
   const ar = descriptionIn(adv.record, 'ar');
   const en = descriptionIn(adv.record, 'en');
   const cve = adv.raed.status === 'published' ? adv.record.cveMetadata.cveId : '';
-  const affected = d.affected.map((a) => `<tr><td><bdi>${esc(a.product)}</bdi><br><small style="color:var(--muted)"><bdi>${esc(a.vendor)}</bdi></small></td><td>${a.versions.filter((v) => v.status === 'affected').map((v) => v.lessThan ? `${v.version && v.version !== '0' ? `من <bdi>${esc(v.version)}</bdi> ` : 'كل الإصدارات '}حتى ما قبل <bdi>${esc(v.lessThan)}</bdi>` : `الإصدار <bdi>${esc(v.version)}</bdi>`).join('<br>')}</td></tr>`).join('');
+  const affected = d.affected.map((a) => `<tr><td><bdi>${esc(a.product)}</bdi><br><small style="color:var(--muted)"><bdi>${esc(a.vendor)}</bdi></small></td><td>${a.versions.filter((v) => v.status === 'affected').map((v) => v.lessThan ? `${v.version && v.version !== '0' ? `من <bdi>${esc(v.version)}</bdi> إلى ما قبل ` : 'كل الإصدارات قبل '}<bdi>${esc(v.lessThan)}</bdi>` : `الإصدار <bdi>${esc(v.version)}</bdi>`).join('<br>')}</td></tr>`).join('');
   return `<div class="wrap">
 <header class="rec-head">
   <p class="lead"><a href="/advisories/">نشرات رائد</a></p>

@@ -63,6 +63,10 @@ export function nVuln(n) {
 export function nRecord(n) {
   return countAr(n, { zero: 'لا سجلات', one: 'سجل واحد', two: 'سجلان', plural: 'سجلات', acc: 'سجلا', gen: 'سجل' });
 }
+// The same count after the preposition: «في سجلين»، «في 479 سجلا».
+export function nIn(n) {
+  return 'في ' + countAr(n, { one: 'سجل واحد', two: 'سجلين', plural: 'سجلات', acc: 'سجلا', gen: 'سجل' });
+}
 
 // ---------- CVSS ----------
 
@@ -88,7 +92,7 @@ export function vectorAr(vec) {
   if (m.AC) rows.push(['تعقيد الهجوم', m.AC === 'L' ? 'منخفض' : 'مرتفع']);
   if (m.AT) rows.push(['متطلبات الهجوم', m.AT === 'N' ? 'لا شيء' : 'وجود شروط مسبقة']);
   if (m.PR) rows.push(['الصلاحيات المطلوبة', { N: 'لا شيء', L: 'منخفضة', H: 'مرتفعة' }[m.PR] || m.PR]);
-  if (m.UI) rows.push(['تدخل المستخدم', { N: 'غير مطلوب', R: 'مطلوب', P: 'مطلوب دون قصد منه', A: 'مطلوب بفعل مقصود منه' }[m.UI] || m.UI]);
+  if (m.UI) rows.push(['تدخل المستخدم', { N: 'غير مطلوب', R: 'مطلوب', P: 'مطلوب من غير أن يقصد', A: 'مطلوب بفعل يقصده' }[m.UI] || m.UI]);
   if (m.S) rows.push(['النطاق', m.S === 'C' ? 'يتجاوز المكون المصاب' : 'يقتصر على المكون المصاب']);
   const lvl = (v) => ({ H: 'مرتفع', L: 'منخفض', N: 'لا أثر' }[v] || v);
   if (m.C) rows.push(['الأثر في السرية', lvl(m.C)]);
@@ -125,6 +129,12 @@ function joinAnd(list) {
   return list.slice(0, -1).join(' و') + ' و' + list[list.length - 1];
 }
 
+// A probability from EPSS as a percentage. It is never shown as a round hundred, because EPSS does not claim certainty.
+export function pctAr(e) {
+  const pct = e * 100;
+  return pct > 99.9 ? 'أكثر من 99.9' : pct < 0.1 ? 'أقل من 0.1' : String(Number(pct.toFixed(1)));
+}
+
 // ---------- SSVC and EPSS ----------
 
 export const SSVC_X = { none: 'لا دليل على استغلالها', poc: 'يوجد مثال منشور لاستغلالها', active: 'تستغل فعليا' };
@@ -133,27 +143,36 @@ export const SSVC_T = { partial: 'تمنح المهاجم سيطرة جزئية'
 
 export function epssAr(e, ep) {
   if (e == null) return '';
-  const pct = e * 100;
-  const shown = pct < 0.1 ? 'أقل من 0.1' : pct < 10 ? pct.toFixed(1) : Math.round(pct).toString();
   let tail = '';
   if (ep != null) {
     const top = (1 - ep) * 100;
-    if (top <= 1) tail = ` وهي ضمن أعلى ${iso('1%')} من جميع الثغرات`;
-    else if (top <= 10) tail = ` وهي ضمن أعلى ${iso(Math.ceil(top) + '%')} من جميع الثغرات`;
+    if (top <= 10) tail = `، وهو من أعلى ${Math.max(1, Math.ceil(top))} بالمئة بين الثغرات كلها`;
   }
-  return `يبلغ احتمال استغلالها خلال الثلاثين يوما المقبلة ${iso(shown + '%')}${tail}`;
+  return `يبلغ احتمال استغلالها خلال الثلاثين يوما المقبلة ${pctAr(e)} بالمئة${tail}`;
 }
 
 // ---------- Summary ----------
 
-function productPhrase(it) {
-  const v = it.v;
-  const r = it.r;
-  if (r && v && r.toLowerCase().startsWith(v.toLowerCase())) return `في ${iso(r)}`;
-  if (r && v) return `في ${iso(r)} من ${iso(v)}`;
-  if (r) return `في ${iso(r)}`;
-  if (v) return `في منتج من ${iso(v)}`;
-  return '';
+// The names CISA gives an entry that covers a whole family of products.
+const MANY = {
+  'multiple products': 'عدة منتجات', 'multiple devices': 'عدة أجهزة', 'multiple chipsets': 'عدة رقائق',
+  'multiple firewalls': 'عدة جدران حماية', 'multiple routers': 'عدة أجهزة توجيه', 'multiple ip cameras': 'عدة كاميرات شبكية',
+  'multiple nas devices': 'عدة أجهزة تخزين شبكية', 'multiple network-attached storage (nas) devices': 'عدة أجهزة تخزين شبكية',
+  'multiple vigor routers': `عدة أجهزة توجيه ${iso('Vigor')}`, 'multiple archer devices': `عدة أجهزة ${iso('Archer')}`,
+  'mobileiron multiple products': `عدة منتجات ${iso('MobileIron')}`,
+};
+// Names of WordPress plugins often reach the record with HTML entities in them, such as &amp; or &#8211;.
+const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+export const plainName = (s) => String(s || '').replace(/&(?:#(\d{1,6})|#x([0-9a-f]{1,5})|([a-z]{2,6}));/gi, (m, dec, hex, word) => (word ? ENT[word.toLowerCase()] ?? m : String.fromCodePoint(dec ? Number(dec) : parseInt(hex, 16))));
+export const productName = (r) => MANY[String(r || '').toLowerCase()] || iso(plainName(r));
+
+// A product and its vendor as they read in a sentence, with the vendor left out when the product already carries its name.
+export function productAr(v, r) {
+  if (!r) return v ? `منتج من ${iso(v)}` : '';
+  if (!v) return productName(r);
+  if (/^(core|kernel)$/i.test(r)) return iso(`${v} ${r}`);
+  if (r.toLowerCase().startsWith(v.toLowerCase())) return iso(plainName(r));
+  return `${productName(r)} من ${iso(v)}`;
 }
 
 export function summaryAr(it) {
@@ -161,11 +180,12 @@ export function summaryAr(it) {
   if (it.st === 'RESERVED') return 'هذا الرقم محجوز ولم تنشر تفاصيله بعد.';
   const cw = (it.c || []).map(cweAr).find(Boolean);
   const kind = cw ? `ثغرة من نوع ${cw.name}` : 'ثغرة';
-  const where = productPhrase(it);
+  const named = productAr(it.v, it.r);
+  const where = named && `في ${named}`;
   if (!cw && !where && !it.vec) {
     // Older records often carry only free text, so say so plainly instead of inventing detail.
     let t = 'ثغرة لم تذكر جهة الترقيم نوعها ولا منتجها في حقول السجل، لذلك فالوصف الأصلي هو المرجع في تفاصيلها';
-    t += it.s != null && it.sv ? `، ويقدر التقييم خطورتها بـ ${iso(Number(it.s).toFixed(1))} من 10 أي ${SEV_AR[it.sv] || ''}` : '، ولم ينشر تقييم لخطورتها في السجل';
+    t += it.s != null && it.sv ? `، ودرجة خطورتها ${iso(Number(it.s).toFixed(1))} من 10 أي ${SEV_AR[it.sv] || ''}` : '، ولم ينشر تقييم لخطورتها في السجل';
     if (it.k) t += '، وقد أدرجتها CISA في قائمة الثغرات المستغلة فعليا';
     return t + '.';
   }
@@ -183,7 +203,7 @@ export function summaryAr(it) {
     s += `، وتمس ${joinAnd(imp.list)}`;
   }
   if (it.s != null && it.sv) {
-    s += `، ويقدر التقييم خطورتها بـ ${iso(Number(it.s).toFixed(1))} من 10 أي ${SEV_AR[it.sv] || ''}`;
+    s += `، ودرجة خطورتها ${iso(Number(it.s).toFixed(1))} من 10 أي ${SEV_AR[it.sv] || ''}`;
   } else {
     s += '، ولم تنشر جهة الترقيم تقييما لخطورتها بعد';
   }
@@ -204,8 +224,8 @@ export function versionsAr(a) {
     if (na(v.version) && na(v.lessThan) && na(v.lessThanOrEqual)) continue;
     const st = v.status === 'affected' ? 'مصاب' : v.status === 'unaffected' ? 'غير مصاب' : 'غير معروف';
     let range;
-    if (v.lessThan) range = v.version && v.version !== '0' && v.version !== '*' ? `من ${iso(v.version)} حتى ما قبل ${iso(v.lessThan)}` : `كل الإصدارات قبل ${iso(v.lessThan)}`;
-    else if (v.lessThanOrEqual) range = v.version && v.version !== '0' && v.version !== '*' ? `من ${iso(v.version)} حتى ${iso(v.lessThanOrEqual)} ضمنا` : `كل الإصدارات حتى ${iso(v.lessThanOrEqual)} ضمنا`;
+    if (v.lessThan) range = v.version && v.version !== '0' && v.version !== '*' ? `من ${iso(v.version)} إلى ما قبل ${iso(v.lessThan)}` : `كل الإصدارات قبل ${iso(v.lessThan)}`;
+    else if (v.lessThanOrEqual) range = v.version && v.version !== '0' && v.version !== '*' ? `من ${iso(v.version)} إلى ${iso(v.lessThanOrEqual)}` : `الإصدار ${iso(v.lessThanOrEqual)} وما قبله`;
     else range = v.version === '*' || v.version === 'all' ? 'كل الإصدارات' : `الإصدار ${iso(v.version)}`;
     out.push({ status: v.status, st, range });
   }
