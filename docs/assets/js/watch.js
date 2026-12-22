@@ -35,8 +35,8 @@ async function draw() {
   $('list').innerHTML = items.map(rowHtml).join('');
   const filtered = state.hi || state.kev || state.new;
   $('count').textContent = hits.length
-    ? `${nVuln(hits.length)} في آخر ثلاثين يوماً لما تتابعه${filtered ? ' بهذه التصفية' : ''}`
-    : filtered ? 'لا توجد ثغرات بهذه التصفية، فجرّب إزالة بعض الشروط.' : 'لم تُنشر ثغرات لما تتابعه في آخر ثلاثين يوماً، وتأكد من كتابة الاسم كما يكتبه المورّد بالإنجليزية.';
+    ? `${nVuln(hits.length)} في آخر ثلاثين يوما لما تتابعه${filtered ? ' بهذه التصفية' : ''}`
+    : filtered ? 'لا توجد ثغرات بهذه التصفية، فجرب إزالة بعض الشروط.' : 'لم تنشر ثغرات لما تتابعه في آخر ثلاثين يوما، وتأكد من كتابة الاسم كما يكتبه المورد بالإنجليزية.';
   $('more').hidden = hits.length <= state.shown;
 }
 
@@ -44,9 +44,9 @@ function add(raw) {
   const t = String(raw || '').replace(/\s+/g, ' ').trim().slice(0, 60);
   if (t.length < 2) return 'اكتب حرفين على الأقل.';
   if (terms.some((x) => norm(x) === norm(t))) return 'هذا الاسم في قائمتك من قبل.';
-  if (terms.length >= 60) return 'بلغت القائمة حدها وهو ستون اسماً، فاحذف منها ما لا تحتاجه.';
+  if (terms.length >= 60) return 'بلغت القائمة حدها وهو ستون اسما، فاحذف منها ما لا تحتاج إليه.';
   terms.push(t);
-  if (!saveWatch(terms)) return 'أُضيف الاسم لهذه الزيارة فقط، لأن متصفحك يمنع الحفظ.';
+  if (!saveWatch(terms)) return 'أضيف الاسم لهذه الزيارة فقط، لأن متصفحك يمنع الحفظ.';
   return '';
 }
 
@@ -62,7 +62,7 @@ async function main() {
     const before = terms.length;
     for (const t of shared) add(t);
     const n = terms.length - before;
-    if (n) note = n === 1 ? 'أُضيف اسم واحد من الرابط إلى قائمتك.' : n === 2 ? 'أُضيف اسمان من الرابط إلى قائمتك.' : `أُضيفت ${n} ${n <= 10 ? 'أسماء' : 'اسماً'} من الرابط إلى قائمتك.`;
+    if (n) note = n === 1 ? 'أضيف اسم واحد من الرابط إلى قائمتك.' : n === 2 ? 'أضيف اسمان من الرابط إلى قائمتك.' : `أضيفت ${n} ${n <= 10 ? 'أسماء' : 'اسما'} من الرابط إلى قائمتك.`;
     history.replaceState(null, '', location.pathname);
   }
 
@@ -75,7 +75,7 @@ async function main() {
   $('add').addEventListener('submit', (e) => {
     e.preventDefault();
     const msg = add($('term').value);
-    if (!msg || msg.startsWith('أُضيف')) { $('term').value = ''; state.shown = PAGE; }
+    if (!msg || msg.startsWith('أضيف')) { $('term').value = ''; state.shown = PAGE; }
     draw().then(() => { if (msg) $('count').textContent = msg; });
   });
   $('starters').addEventListener('click', (e) => { const b = e.target.closest('[data-add]'); if (b) { add(b.dataset.add); draw(); } });
@@ -92,7 +92,7 @@ async function main() {
   $('csv').addEventListener('click', () => downloadCsv('raed-watch.csv', CSV_HEAD, hits.map((r) => csvRow(r[0], r[1], r[2], r[4], r[5], r[6], r[7]))));
   $('share').addEventListener('click', () => {
     const url = `${location.origin}/watch/?t=${encodeURIComponent(terms.join('|'))}`;
-    copyText(url).then((ok) => { $('count').textContent = ok ? 'نُسخ رابط قائمتك، ومن يفتحه تُضاف الأسماء إلى قائمته.' : 'تعذر النسخ التلقائي.'; });
+    copyText(url).then((ok) => { $('count').textContent = ok ? 'رابط قائمتك في الحافظة، ومن يفتحه تضاف الأسماء إلى قائمته.' : 'تعذر النسخ التلقائي.'; });
   });
   await draw();
   if (note) $('count').textContent = note;

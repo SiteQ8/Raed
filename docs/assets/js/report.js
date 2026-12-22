@@ -21,7 +21,7 @@ Object.keys(CWE_AR).filter((id) => /^CWE-\d+$/.test(id) && !COMMON.includes(id))
 
 const AV = { N: 'عبر الشبكة (Network)', A: 'من الشبكة المجاورة (Adjacent)', L: 'بوصول محلي (Local)', P: 'بوصول مادي (Physical)' };
 const AUTH = { N: 'لا يتطلب تسجيل دخول (None)', L: 'حساب عادي (Low)', H: 'حساب ذو صلاحيات مرتفعة (High)' };
-const STATE = { private: 'لم تُنشر في أي مكان', public: 'منشورة أو معروفة للعامة', exploited: 'رأيت دليلاً على استغلالها' };
+const STATE = { private: 'لم تنشر في أي مكان', public: 'منشورة أو معروفة للعامة', exploited: 'رأيت دليلا على استغلالها' };
 
 function values() {
   const d = Object.fromEntries(new FormData(form).entries());
@@ -49,13 +49,13 @@ function restore() {
 function build(d) {
   const line = (label, v) => (v ? `**${label}:** ${v}\n` : '');
   const cwe = d.cwe ? `${CWE_AR[d.cwe][0]} (${d.cwe})` : '';
-  const who = d.credit === 'anon' ? 'دون ذكر الاسم (anonymous)' : d.name || 'لم يُكتب اسم';
+  const who = d.credit === 'anon' ? 'دون ذكر الاسم (anonymous)' : d.name || 'لم يكتب اسم';
   return `# ${d.title}
 
 ## الباحث (Reporter)
 ${line('الاسم', d.name)}${line('البريد', d.email)}${line('النسبة (Credit)', who)}
 ## المنتج (Product)
-${line('المورّد (Vendor)', d.vendor)}${line('المنتج (Product)', d.product)}${line('الإصدارات المصابة (Affected)', d.versions)}${line('الإصدار المصلح (Fixed in)', d.fixed)}${line('الرابط', d.url)}
+${line('المورد (Vendor)', d.vendor)}${line('المنتج (Product)', d.product)}${line('الإصدارات المصابة (Affected)', d.versions)}${line('الإصدار المصلح (Fixed in)', d.fixed)}${line('الرابط', d.url)}
 ## الثغرة (Vulnerability)
 ${line('نوع الضعف (CWE)', cwe)}${line('مسار الهجوم (Attack vector)', AV[d.av])}${line('تسجيل الدخول (Privileges)', AUTH[d.auth])}${line('الحالة (Status)', STATE[d.state])}
 ### الوصف (Description)
@@ -67,11 +67,11 @@ ${d.steps}
 ### الأثر (Impact)
 ${d.impact}
 ${d.poc ? `\n### إثبات المفهوم (Proof of concept)\n\`\`\`\n${d.poc}\n\`\`\`\n` : ''}
-## الإفصاح المنسّق (Coordinated disclosure)
-- يوافق الباحث على عدم النشر حتى يصدر الإصلاح أو تمضي تسعون يوماً من البلاغ أيهما أقرب (90 day coordinated disclosure).
-- يؤكد الباحث أنه لم يطّلع على بيانات غيره إلا بالقدر اللازم ولم يحتفظ بها ولم يعطّل الخدمة.
+## الإفصاح المنسق (Coordinated disclosure)
+- يوافق الباحث على عدم النشر حتى يصدر الإصلاح أو تمضي تسعون يوما من البلاغ أيهما أقرب (90 day coordinated disclosure).
+- يؤكد الباحث أنه لم يطلع على بيانات غيره إلا بالقدر اللازم ولم يحتفظ بها ولم يعطل الخدمة.
 
-_أُعدّ هذا البلاغ في بوابة رائد https://cve.3li.info/report/_
+_أعد هذا البلاغ في بوابة رائد https://cve.3li.info/report/_
 `;
 }
 
@@ -90,7 +90,7 @@ function fillFields(d) {
     const dd = document.createElement('dd');
     const val = document.createElement('bdi'); val.dir = 'ltr'; val.textContent = v;
     const b = document.createElement('button'); b.type = 'button'; b.className = 'copy mini'; b.dataset.copy = 'value'; b.dataset.value = v; b.textContent = 'انسخ';
-    b.addEventListener('click', () => copy(v, b, 'نُسخت القيمة، فالصقها في خانتها.'));
+    b.addEventListener('click', () => copy(v, b, 'القيمة في الحافظة، فالصقها في خانتها.'));
     dd.append(val, b); wrap.append(dt, dd); dl.append(wrap);
   }
   dl.hidden = !rows.length;
@@ -115,7 +115,7 @@ form.addEventListener('submit', (e) => {
   const missing = check(d);
   if (missing.length) {
     err.hidden = false;
-    err.textContent = `بقيت ${missing.length === 1 ? 'خانة واحدة' : missing.length === 2 ? 'خانتان' : `${missing.length} خانات`} مطلوبة، فأكملها ثم جهّز البلاغ.`;
+    err.textContent = `بقيت ${missing.length === 1 ? 'خانة واحدة' : missing.length === 2 ? 'خانتان' : `${missing.length} خانات`} مطلوبة، فأكملها ثم جهز البلاغ.`;
     missing[0].focus();
     return;
   }
@@ -158,7 +158,7 @@ function copy(text, btn, okMsg, syncFirst = false) {
     copied.textContent = ok ? okMsg : 'تعذر النسخ التلقائي، فافتح «اعرض نص البلاغ» وانسخه بنفسك.';
     if (btn && ok) {
       const label = btn.dataset.label || btn.textContent;
-      btn.dataset.label = label; btn.textContent = 'نُسخ'; btn.classList.add('done');
+      btn.dataset.label = label; btn.textContent = 'منسوخ'; btn.classList.add('done');
       setTimeout(() => { btn.textContent = label; btn.classList.remove('done'); }, 2200);
     }
   };
@@ -173,7 +173,7 @@ const texts = () => ({ title: ready.dataset.title || '', body: preview.textConte
 
 // The link opens GitHub by itself, so no pop-up blocker stands in the way, and the report is copied in the same click.
 document.getElementById('open-gh').addEventListener('click', () => {
-  copy(texts().body, null, 'نُسخ البلاغ، فالصقه في خانة Description في صفحة GitHub التي فُتحت، ثم انسخ العنوان من الخطوة الثانية.', true);
+  copy(texts().body, null, 'البلاغ في الحافظة، فالصقه في خانة Description في صفحة GitHub التي فتحت، ثم انسخ العنوان من الخطوة الثانية.', true);
 });
 
 for (const btn of document.querySelectorAll('.gh-steps .copy, .gh-fields .copy')) {
@@ -181,7 +181,7 @@ for (const btn of document.querySelectorAll('.gh-steps .copy, .gh-fields .copy')
     const t = texts();
     const what = btn.dataset.copy;
     const text = what === 'title' ? t.title : what === 'body' ? t.body : btn.dataset.value;
-    const msg = what === 'title' ? 'نُسخ العنوان، فالصقه في خانة Title.' : what === 'body' ? 'نُسخ البلاغ، فالصقه في خانة Description.' : 'نُسخت القيمة، فالصقها في خانتها.';
+    const msg = what === 'title' ? 'العنوان في الحافظة، فالصقه في خانة Title.' : what === 'body' ? 'البلاغ في الحافظة، فالصقه في خانة Description.' : 'القيمة في الحافظة، فالصقها في خانتها.';
     copy(text, btn, msg);
   });
 }
@@ -197,11 +197,11 @@ document.getElementById('download').addEventListener('click', () => {
 
 // The mail link opens the reader's mail client; copying the report as well means a cut-off body can be pasted back.
 document.getElementById('mail').addEventListener('click', () => {
-  copy(texts().body, null, 'نُسخ البلاغ أيضاً، فالصقه في رسالة البريد إن لم يظهر كاملاً.', true);
+  copy(texts().body, null, 'البلاغ في الحافظة أيضا، فالصقه في رسالة البريد إن لم يظهر كاملا.', true);
 });
 
 document.getElementById('clear').addEventListener('click', () => {
-  if (!confirm('سيُمسح كل ما كتبته في النموذج، فهل تريد البدء من جديد؟')) return;
+  if (!confirm('سيمسح كل ما كتبته في النموذج، فهل تريد البدء من جديد؟')) return;
   form.reset();
   copied.textContent = ''; preview.textContent = ''; document.getElementById('gh-fields').replaceChildren();
   try { localStorage.removeItem(DRAFT); } catch (e) { /* ignore */ }

@@ -10,11 +10,11 @@ let all = [], shown = [];
 
 function row(k) {
   const cw = (k.c || []).map(cweAr).find(Boolean);
-  const line = `${cw ? `ثغرة من نوع ${cw.name}` : 'ثغرة'} في ${iso(k.r)} من ${iso(k.v)}، أدرجتها CISA في ${dateAr(k.da)} وحددت لمعالجتها موعداً أقصاه ${dateAr(k.due)}${k.ra ? '، وتستخدمها حملات فدية' : ''}.`;
+  const line = `${cw ? `ثغرة من نوع ${cw.name}` : 'ثغرة'} في ${iso(k.r)} من ${iso(k.v)}، أدرجتها CISA في ${dateAr(k.da)} وحددت لمعالجتها موعدا أقصاه ${dateAr(k.due)}${k.ra ? '، وتستخدمها حملات فدية' : ''}.`;
   return `<li><a class="row" href="/record/?id=${esc(k.i)}">
 <span class="id"><b dir="ltr">${idHtml(k.i)}</b><small>${dateAr(k.da, { year: true })}</small></span>
 <span class="what"><span class="prod"><bdi>${esc(k.r || k.v)}</bdi>${k.r && k.v && k.v !== k.r ? ` <small><bdi>${esc(k.v)}</bdi></small>` : ''}</span><p>${html(line)}<span class="en" dir="ltr">${esc(k.n)}</span></p></span>
-<span class="marks"><span class="kev">مستغلة فعلياً</span>${k.ra ? '<span class="sev crit">فدية</span>' : ''}</span>
+<span class="marks"><span class="kev">مستغلة فعليا</span>${k.ra ? '<span class="sev crit">فدية</span>' : ''}</span>
 </a></li>`;
 }
 
@@ -29,7 +29,7 @@ function draw() {
     return words.every((w) => hay.includes(w));
   });
   $('list').innerHTML = list.slice(0, state.shown).map(row).join('');
-  $('count').textContent = list.length ? `${nVuln(list.length)} من أصل ${all.length.toLocaleString('en-US')}، مرتبة من الأحدث إدراجاً` : 'لا توجد ثغرات بهذه التصفية.';
+  $('count').textContent = list.length ? `${nVuln(list.length)} من أصل ${all.length.toLocaleString('en-US')}، مرتبة من الأحدث إدراجا` : 'لا توجد ثغرات بهذه التصفية.';
   $('more').hidden = list.length <= state.shown;
   shown = list; $('csv').hidden = !list.length;
 }
@@ -46,7 +46,7 @@ async function main() {
   }
   $('more').addEventListener('click', () => { state.shown += PAGE; draw(); });
   $('csv').addEventListener('click', () => downloadCsv('raed-kev.csv',
-    ['رقم الثغرة', 'المورّد', 'المنتج', 'الاسم في قائمة CISA', 'تاريخ الإدراج', 'موعد المعالجة', 'تستخدمها حملات فدية', 'الرابط'],
+    ['رقم الثغرة', 'المورد', 'المنتج', 'الاسم في قائمة CISA', 'تاريخ الإدراج', 'موعد المعالجة', 'تستخدمها حملات فدية', 'الرابط'],
     shown.map((k) => [k.i, k.v, k.r, k.n, k.da, k.due, k.ra ? 'نعم' : 'لا', `https://cve.3li.info/record/?id=${k.i}`])));
   draw();
 }

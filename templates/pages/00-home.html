@@ -1,16 +1,17 @@
-<!-- {"title":"الرئيسية","desc":"رائد سجل عربي مفتوح للثغرات الأمنية المعلنة، يعرض كل سجل من سجلات برنامج CVE بالعربية مع درجة الخطورة واحتمال الاستغلال ويتجدد كل ساعة.","path":"/","nav":"","scripts":["/assets/js/home.js"]} -->
+<!-- {"title":"الرئيسية","desc":"رائد سجل عربي للثغرات الأمنية المعلنة، يعرض كل سجل من سجلات برنامج CVE بالعربية مع درجة الخطورة واحتمال الاستغلال ويتجدد كل ساعة.","path":"/","nav":"","scripts":["/assets/js/home.js"]} -->
 <section class="band" aria-labelledby="band-h">
   <img class="band-art" src="/assets/img/band.webp" srcset="/assets/img/band-960.webp 960w, /assets/img/band.webp 1920w" sizes="100vw" alt="رائد واقف على قمة كثيب يظلل عينيه ويتطلع نحو نجمة في الأفق، وخلفه قافلة من الإبل" width="1920" height="1074" fetchpriority="high">
   <div class="wrap band-in">
     <div class="band-text">
-    <h1 id="band-h">كل ثغرة أمنية تُعلن في العالم، مكتوبة بالعربية</h1>
-    <p class="lead">يقرأ رائد كل سجل يصدر عن برنامج CVE خلال ساعة من نشره، ثم يعرض لكل ثغرة نوعها والمنتج المصاب وطريقة استغلالها ودرجة خطورتها واحتمال استغلالها.</p>
+    <h1 id="band-h">كل ثغرة أمنية تعلن في العالم، مكتوبة بالعربية</h1>
+    <p class="lead">يقرأ رائد كل سجل يصدر عن برنامج CVE خلال ساعة من نشره، ثم يبين نوع الثغرة والمنتج المصاب بها وطريقة استغلالها ودرجة خطورتها.</p>
     <form class="find" action="/record/" method="get" role="search">
       <label for="q" class="skip">رقم الثغرة أو اسم المنتج</label>
       <input id="q" name="id" type="search" autocomplete="off" spellcheck="false" placeholder="رقم الثغرة أو اسم المنتج" dir="auto">
       <button class="btn" type="submit">ابحث</button>
     </form>
-    <p class="try"><span>جرّب</span> <button type="button" data-try="CVE-2024-3094">CVE-2024-3094</button> <button type="button" data-try="Fortinet">Fortinet</button> <button type="button" data-try="WordPress">WordPress</button></p>
+    <p class="try"><span>جرب</span> <button type="button" data-try="CVE-2024-3094">CVE-2024-3094</button> <button type="button" data-try="Fortinet">Fortinet</button> <button type="button" data-try="WordPress">WordPress</button></p>
+    <p class="band-tour"><button type="button" data-tour>جولة في الموقع</button></p>
     </div>
   </div>
 </section>
@@ -22,7 +23,7 @@
         <div class="sums">
           <div><b class="num">{{week_n}}</b>آخر سبعة أيام</div>
           <div><b class="num">{{week_crit}}</b>حرجة منها</div>
-          <div><b class="num">{{window_n}}</b>آخر ثلاثين يوماً</div>
+          <div><b class="num">{{window_n}}</b>آخر ثلاثين يوما</div>
         </div>
       </div>
       {{wall}}
@@ -31,19 +32,19 @@
 
   <div class="split">
     <section>
-      <h2>أحدث ما نُشر</h2>
+      <h2>أحدث ما نشر</h2>
       <ul class="reg">
 {{newest_rows}}
       </ul>
       <div class="more"><a class="btn quiet" href="/latest/">كل ثغرات اليوم والأيام السابقة</a></div>
     </section>
     <aside>
-      <h2>أُضيفت مؤخراً إلى قائمة الثغرات المستغلة فعلياً</h2>
+      <h2>آخر ما ثبت استغلاله</h2>
       <ul class="side-list">{{kev_side}}</ul>
-      <p class="count-line">تضم قائمة CISA اليوم {{kev_total}} ثغرة ثبت استغلالها، ويمكنك تصفّح <a href="/kev/">القائمة كاملة</a>.</p>
+      <p class="count-line">تضم قائمة CISA اليوم {{kev_total}} ثغرة ثبت أن المهاجمين يستغلونها، وهذه <a href="/kev/">القائمة كاملة</a>.</p>
       <h2>أكثر أنواع الضعف هذا الأسبوع</h2>
       <ul class="bars">{{top_cwe}}</ul>
-      <h2>المورّدون الأكثر وروداً</h2>
+      <h2>الموردون الأكثر ورودا</h2>
       <ul class="bars">{{top_vendor}}</ul>
       <p class="count-line">آخر نشرة أسبوعية: {{week_link}}</p>
     </aside>
@@ -54,16 +55,16 @@
   <div class="wrap disclose-in">
     <div class="disclose-text">
       <h2 id="disclose-h">وجدت ثغرة في برمجية أو خدمة عربية؟</h2>
-      <p>اكتب بلاغك بالعربية في بوابة البلاغات، فتجهّزه لك بلاغاً منظماً ثم ترسله أنت مباشرة، ولا يمر شيء منه بخوادمنا.</p>
+      <p>اكتب بلاغك بالعربية في بوابة البلاغات، فتجهزه لك بلاغا منظما ثم ترسله أنت مباشرة، ولا يصل إلينا منه شيء قبل ذلك.</p>
       <div class="actions">
-        <a class="btn" href="/report/">اكتب بلاغاً</a>
+        <a class="btn" href="/report/">اكتب بلاغا</a>
         <a class="btn quiet" href="/security/">اقرأ سياسة الإفصاح</a>
       </div>
     </div>
     <dl class="disclose-facts">
-      <div><dt>طريق الإرسال</dt><dd>بلاغ خاص عبر GitHub أو بالبريد</dd></div>
-      <div><dt>مهلة الإفصاح</dt><dd>تسعون يوماً من الإفصاح المنسّق</dd></div>
-      <div><dt>حق الباحث</dt><dd>يُذكر اسمك في <a href="/hall-of-fame/">قاعة الشرف</a> أو تبقى مجهولاً إن شئت</dd></div>
+      <div><dt>طريق الإرسال</dt><dd>بلاغ خاص في GitHub أو بالبريد</dd></div>
+      <div><dt>مهلة الإفصاح</dt><dd>تسعون يوما من الإفصاح المنسق</dd></div>
+      <div><dt>حق الباحث</dt><dd>يذكر اسمك في <a href="/hall-of-fame/">قاعة الشرف</a> أو تبقى مجهولا إن شئت</dd></div>
     </dl>
   </div>
 </section>

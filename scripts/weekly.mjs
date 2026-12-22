@@ -3,7 +3,7 @@
 
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
-import { nVuln, dateAr, SEV_AR, iso } from '../docs/assets/engine/arabic.js';
+import { nVuln, dateAr, iso } from '../docs/assets/engine/arabic.js';
 import { cweAr } from '../docs/assets/engine/cwe.js';
 
 const ROOT = new URL('..', import.meta.url).pathname;
@@ -29,8 +29,25 @@ function weekStartingSunday(sunday) {
   return isoWeek(monday);
 }
 
-function ordinalWeekAr(w) {
-  return `الأسبوع ${w}`;
+// The words of a digest come from its own stored numbers, so a better wording reaches the old digests too.
+function wordsAr(w) {
+  const num = (n) => n.toLocaleString('en-US');
+  const name = (id) => cweAr(id)?.name || id;
+  const lineAr = `في الأسبوع من ${dateAr(w.from, { year: false })} إلى ${dateAr(w.to)} نشرت ${w.total === 2 ? 'ثغرتان جديدتان' : `${nVuln(w.total)} جديدة`}، منها ${num(w.sev.CRITICAL)} حرجة و${num(w.sev.HIGH)} عالية الخطورة، ${w.kevAdded.length ? `وأضيفت إلى قائمة الثغرات المستغلة فعليا ${nVuln(w.kevAdded.length)}` : 'ولم يضف شيء إلى قائمة الثغرات المستغلة فعليا'}.`;
+  const p = [];
+  const pct = w.total ? Math.round(((w.sev.CRITICAL + w.sev.HIGH) / w.total) * 100) : 0;
+  p.push(`الثغرات الحرجة والعالية ${iso(pct + '%')} من سجلات الأسبوع${w.unscored ? `، وبقيت ${nVuln(w.unscored)} دون تقييم للخطورة حتى صدور النشرة` : ''}.`);
+  const [c1, c2] = w.cwe;
+  if (c1) p.push(`وأكثر أنواع الضعف تكرارا ${name(c1[0])} بعدد ${num(c1[1])}${c2 ? `، ثم ${name(c2[0])} بعدد ${num(c2[1])}` : ''}.`);
+  const [v1, v2] = w.vendors;
+  if (v1) p.push(`وأكثر الموردين ورودا في السجلات ${iso(v1[0])} بعدد ${num(v1[1])}${v2 ? `، يليه ${iso(v2[0])} بعدد ${num(v2[1])}` : ''}.`);
+  if (w.kevAdded.length) {
+    const ra = w.kevAdded.filter((k) => k.ra).length;
+    p.push(`وأدرجت CISA خلال الأسبوع ${nVuln(w.kevAdded.length)} في قائمتها للثغرات المستغلة فعليا${ra ? `، ${ra === 1 ? 'واحدة منها يعرف استخدامها' : ra === 2 ? 'اثنتان منها يعرف استخدامهما' : `${ra} منها يعرف استخدامها`} في حملات الفدية` : ''}، فتقدم معالجتها على غيرها.`);
+  }
+  const e = w.epssTop[0];
+  if (e) p.push(`وأعلى ثغرات الأسبوع احتمالا للاستغلال بحسب نظام EPSS هي ${iso(e.i)} باحتمال ${iso(String(Number((e.e * 100).toFixed(1))) + '%')} خلال الثلاثين يوما المقبلة.`);
+  return { titleAr: `الأسبوع ${w.w} من ${w.y}`, lineAr, paragraphsAr: p };
 }
 
 async function main() {
@@ -67,31 +84,20 @@ async function main() {
     const kevAdded = kev.filter((k) => k.da >= ymd(start) && k.da <= ymd(end));
     const top = [...live].filter((x) => x.s != null).sort((a, b) => b.s - a.s || (b.e || 0) - (a.e || 0)).slice(0, 10);
     const epssTop = [...live].filter((x) => x.e != null).sort((a, b) => b.e - a.e).slice(0, 8);
-    const titleAr = `${ordinalWeekAr(wk.w)} من ${wk.y}`;
-    const range = `من ${dateAr(ymd(start), { year: false })} إلى ${dateAr(ymd(end))}`;
-    const lineAr = `نُشر ${range} ما مجموعه ${live.length === 2 ? 'ثغرتان جديدتان' : nVuln(live.length) + ' جديدة'}، منها ${sev.CRITICAL.toLocaleString('en-US')} حرجة و${sev.HIGH.toLocaleString('en-US')} عالية الخطورة، وأُضيف إلى قائمة الثغرات المستغلة فعلياً ${kevAdded.length ? nVuln(kevAdded.length) : 'لا شيء'}.`;
-    const p = [];
-    const topCwe = cwe[0] ? cweAr(cwe[0][0])?.name || cwe[0][0] : null;
-    const pctCrit = live.length ? Math.round(((sev.CRITICAL + sev.HIGH) / live.length) * 100) : 0;
-    p.push(`شكّلت الثغرات الحرجة والعالية ${iso(pctCrit + '%')} من سجلات الأسبوع${unscored ? `، بينما بقيت ${nVuln(unscored)} دون تقييم للخطورة حتى تاريخ النشرة` : ''}.`);
-    if (topCwe) p.push(`وتصدّرت أنواعَ الضعف ${topCwe} بعدد ${cwe[0][1].toLocaleString('en-US')}${cwe[1] ? ` ثم ${cweAr(cwe[1][0])?.name || cwe[1][0]} بعدد ${cwe[1][1].toLocaleString('en-US')}` : ''}.`);
-    if (vendors[0]) p.push(`وكان ${iso(vendors[0][0])} أكثر المورّدين وروداً في السجلات بعدد ${vendors[0][1].toLocaleString('en-US')}${vendors[1] ? ` يليه ${iso(vendors[1][0])} بعدد ${vendors[1][1].toLocaleString('en-US')}` : ''}.`);
-    if (kevAdded.length) {
-      const ra = kevAdded.filter((k) => k.ra).length;
-      p.push(`وأدرجت CISA خلال الأسبوع ${nVuln(kevAdded.length)} في قائمتها للثغرات المستغلة فعلياً${ra ? `، ومنها ${ra === 1 ? 'واحدة يُعرف استخدامها' : ra === 2 ? 'اثنتان يُعرف استخدامهما' : `${ra} يُعرف استخدامها`} في حملات الفدية` : ''}، لذا تُقدَّم معالجتها على غيرها.`);
-    }
-    if (epssTop[0]) p.push(`وأعلى ثغرات الأسبوع احتمالاً للاستغلال بحسب نظام EPSS هي ${iso(epssTop[0].i)} باحتمال ${iso(String(Number((epssTop[0].e * 100).toFixed(1))) + '%')} خلال الثلاثين يوماً المقبلة.`);
     const out = {
       id: wk.id, y: wk.y, w: wk.w, from: ymd(start), to: ymd(end), generated: new Date().toISOString().slice(0, 10),
-      titleAr, lineAr, paragraphsAr: p, total: live.length, rejected: items.length - live.length, sev, unscored,
+      titleAr: '', lineAr: '', paragraphsAr: [], total: live.length, rejected: items.length - live.length, sev, unscored,
       cwe, vendors, kevAdded, top, epssTop,
     };
-    await writeFile(join(WEEKS, `${wk.id}.json`), JSON.stringify(out) + '\n');
+    await writeFile(join(WEEKS, `${wk.id}.json`), JSON.stringify(Object.assign(out, wordsAr(out))) + '\n');
     made.push(wk.id);
   }
   const all = [];
   for (const f of (await readdir(WEEKS)).filter((f) => /W\d+\.json$/.test(f)).sort().reverse()) {
     const w = await readJSON(join(WEEKS, f));
+    const was = JSON.stringify(w);
+    Object.assign(w, wordsAr(w));
+    if (JSON.stringify(w) !== was) await writeFile(join(WEEKS, f), JSON.stringify(w) + '\n');
     all.push({ id: w.id, titleAr: w.titleAr, lineAr: w.lineAr, from: w.from, to: w.to });
   }
   await writeFile(join(WEEKS, 'index.json'), JSON.stringify(all) + '\n');

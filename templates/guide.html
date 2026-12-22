@@ -1,0 +1,33 @@
+<!-- guide -->
+<dialog class="sq sq-notice" id="sq-notice" aria-labelledby="sq-nh" aria-describedby="sq-np">
+  <div class="sq-in">
+    <img src="about/mark.svg" width="52" height="52" alt="">
+    <h2 id="sq-nh"><span data-l="ar" lang="ar" dir="rtl">تنويه</span><span data-l="en" lang="en" dir="ltr">Disclaimer</span></h2>
+    <p id="sq-np"><span data-l="ar" lang="ar" dir="rtl">رائد عمل مستقل لعلي العنزي ولا يمثل برنامج CVE ولا مؤسسة MITRE ولا وكالة CISA، وتعين خلاصته العربية على فهم الثغرة، أما المرجع فهو السجل الأصلي ونشرة المورد.</span><span data-l="en" lang="en" dir="ltr">Raed is independent work by Ali AlEnezi and does not represent the CVE Program, MITRE or CISA. Its Arabic summary helps you understand a flaw. The reference is the original record and the vendor&#x27;s advisory.</span></p>
+    <div class="sq-go">
+      <button type="button" class="sq-btn" data-enter autofocus><span data-l="ar" lang="ar" dir="rtl">ابدأ الاستخدام</span><span data-l="en" lang="en" dir="ltr">Continue</span></button>
+      <button type="button" class="sq-text" data-tour><span data-l="ar" lang="ar" dir="rtl">جولة في الأداة</span><span data-l="en" lang="en" dir="ltr">Take the tour</span></button>
+      <button type="button" class="sq-text" data-sq-lang><span data-l="ar" lang="ar" dir="rtl">English</span><span data-l="en" lang="en" dir="ltr">العربية</span></button>
+    </div>
+  </div>
+</dialog>
+<dialog class="sq sq-tour" id="sq-tour" aria-label="جولة في الأداة | A tour of the tool">
+  <div class="sq-ring" aria-hidden="true"></div>
+  <div class="sq-card">
+    <p class="sq-n"></p>
+    <div aria-live="polite">
+      <div class="sq-step" data-at=".band .find" hidden><h2><span data-l="ar" lang="ar" dir="rtl">ابحث برقم أو منتج</span><span data-l="en" lang="en" dir="ltr">Search by number or product</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اكتب رقم الثغرة أو اسم المنتج، فيظهر السجل بالعربية ومعه وصفه الأصلي.</span><span data-l="en" lang="en" dir="ltr">Type a CVE number or a product name, and the record opens in Arabic beside its original description.</span></p></div>
+      <div class="sq-step" data-at=".pulse .watch" hidden><h2><span data-l="ar" lang="ar" dir="rtl">ثلاثون يوما من الثغرات</span><span data-l="en" lang="en" dir="ltr">Thirty days of vulnerabilities</span></h2><p><span data-l="ar" lang="ar" dir="rtl">كل عمود يوم ولون شرطاته درجة الخطورة، واضغط عليه لترى ثغرات ذلك اليوم.</span><span data-l="en" lang="en" dir="ltr">Each column is a day and its colours are the severities. Press one to see the flaws of that day.</span></p></div>
+      <div class="sq-step" data-at=".split .reg" hidden><h2><span data-l="ar" lang="ar" dir="rtl">أحدث ما نشر</span><span data-l="en" lang="en" dir="ltr">The latest records</span></h2><p><span data-l="ar" lang="ar" dir="rtl">في كل سطر المنتج ونوع الضعف وطريقة استغلاله ودرجة خطورته.</span><span data-l="en" lang="en" dir="ltr">Each line gives the product, the type of weakness, how it is exploited and how severe it is.</span></p></div>
+      <div class="sq-step" data-at=".split .side-list" hidden><h2><span data-l="ar" lang="ar" dir="rtl">ما ثبت استغلاله</span><span data-l="en" lang="en" dir="ltr">Known to be exploited</span></h2><p><span data-l="ar" lang="ar" dir="rtl">ابدأ المعالجة بهذه، فقد رصد استغلالها في هجمات حقيقية.</span><span data-l="en" lang="en" dir="ltr">Fix these first, because they have been seen in real attacks.</span></p></div>
+      <div class="sq-step" data-at=".disclose" hidden><h2><span data-l="ar" lang="ar" dir="rtl">أبلغ عن ثغرة</span><span data-l="en" lang="en" dir="ltr">Report a flaw</span></h2><p><span data-l="ar" lang="ar" dir="rtl">إن وجدت ثغرة في برمجية أو خدمة عربية فاكتب بلاغك هنا ثم أرسله بنفسك.</span><span data-l="en" lang="en" dir="ltr">If you find a flaw in Arabic software or an Arab service, write the report here and send it yourself.</span></p></div>
+    </div>
+    <div class="sq-go">
+      <button type="button" class="sq-btn" data-next><span class="more"><span data-l="ar" lang="ar" dir="rtl">التالي</span><span data-l="en" lang="en" dir="ltr">Next</span></span><span class="last"><span data-l="ar" lang="ar" dir="rtl">إنهاء</span><span data-l="en" lang="en" dir="ltr">Done</span></span></button>
+      <button type="button" class="sq-text" data-back><span data-l="ar" lang="ar" dir="rtl">السابق</span><span data-l="en" lang="en" dir="ltr">Back</span></button>
+      <button type="button" class="sq-text" data-end><span data-l="ar" lang="ar" dir="rtl">إنهاء الجولة</span><span data-l="en" lang="en" dir="ltr">End the tour</span></button>
+    </div>
+  </div>
+</dialog>
+<script src="about/guide.js" data-key="raed-notice" defer></script>
+<!-- /guide -->

@@ -1,134 +1,82 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>عن برنامج CVE | رائد</title>
-<meta name="description" content="ما برنامج CVE وكيف تُرقّم الثغرات الأمنية وتُنشر سجلاتها، ومن الجهات التي تشارك فيه، وكيف تقرأ سجل الثغرة في رائد.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>عن رائد</title>
+<meta name="description" content="رائد سجل عربي للثغرات الأمنية المعلنة، يقرأ كل ما ينشره برنامج CVE خلال ساعة ويكتب خلاصته بالعربية لمن يدير الثغرات في مؤسسته.">
+<meta name="author" content="علي العنزي">
 <link rel="canonical" href="https://cve.3li.info/about/">
+<link rel="alternate" hreflang="ar" href="https://cve.3li.info/about/">
+<link rel="alternate" hreflang="en" href="https://cve.3li.info/about/en/">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="ar_AR">
-<meta property="og:site_name" content="رائد">
-<meta property="og:title" content="عن برنامج CVE | رائد">
-<meta property="og:description" content="ما برنامج CVE وكيف تُرقّم الثغرات الأمنية وتُنشر سجلاتها، ومن الجهات التي تشارك فيه، وكيف تقرأ سجل الثغرة في رائد.">
+<meta property="og:title" content="عن رائد">
+<meta property="og:description" content="رائد سجل عربي للثغرات الأمنية المعلنة، يقرأ كل ما ينشره برنامج CVE خلال ساعة ويكتب خلاصته بالعربية لمن يدير الثغرات في مؤسسته.">
 <meta property="og:url" content="https://cve.3li.info/about/">
-<meta property="og:image" content="https://cve.3li.info/assets/img/og.jpg">
+<meta property="og:image" content="https://cve.3li.info/about/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0f5c63">
-<link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml">
-<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-<link rel="manifest" href="/manifest.webmanifest">
-<link rel="alternate" type="application/atom+xml" title="رائد: الثغرات الحرجة والمستغلة" href="/feed.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Sans:wght@400;600&family=Reem+Kufi:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/site.css">
-<link rel="stylesheet" href="/assets/css/mobile.css" media="(max-width: 760px)">
-<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<link rel="stylesheet" href="about.css">
 </head>
 <body>
 <a class="skip" href="#main">انتقل إلى المحتوى</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="/"><svg viewBox="0 0 48 48" aria-hidden="true"> <defs><clipPath id="mk"><rect width="48" height="48" rx="11"/></clipPath></defs> <rect width="48" height="48" rx="11" fill="#0f5c63"/> <path fill="#e0a21b" d="M15 6 L17 11.8 L22.8 13.8 L17 15.8 L15 21.6 L13 15.8 L7.2 13.8 L13 11.8 Z"/> <g clip-path="url(#mk)"> <path fill="#f2e3bf" d="M-2 48 L-2 39 C 4 34.5, 9 33.2, 14 33.8 C 19 28.5, 26 25.8, 33 26.8 C 40 27.9, 45.5 32, 50 37 L50 48 Z"/> <path fill="#0f5c63" d="M31.6 30.2 C 34.6 31.8, 36.4 34.8, 36.2 38.6 C 36 43, 33.6 46.6, 30.4 49.5 L 26.6 49.5 C 29.4 46.4, 31.2 43, 31.2 39.4 C 31.2 36.6, 30 34.6, 27.8 33.4 Z"/> </g> </svg><span><b>رائد</b><small>سجل الثغرات الأمنية المعلنة بالعربية</small></span></a>
-    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">القائمة</button>
-    <nav class="nav" id="nav" aria-label="الأقسام"><a href="/latest/">أحدث الثغرات</a><a href="/kev/">المستغلة فعلياً</a><a href="/week/">النشرة الأسبوعية</a><a href="/about/" aria-current="page">عن البرنامج</a><a href="/cna/">الجهات المرقّمة</a><a href="/tools/">الأدوات</a><a href="/glossary/">المصطلحات</a></nav>
-    <a class="btn small top-report" href="/report/">أبلغ عن ثغرة</a>
-    <button class="theme" type="button" aria-label="تبديل المظهر الفاتح والداكن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <a class="mark" href="../"><img src="mark.svg" width="44" height="44" alt=""><span>رائد</span></a>
+    <div class="ends">
+      <a class="lang" href="en/" lang="en" hreflang="en">English</a>
+      <a class="open" href="../">افتح الأداة</a>
+    </div>
   </div>
 </header>
 <main id="main">
-<div class="wrap">
-  <div class="doc">
-  <div class="doc-main"><header class="head">
-    <h1>عن برنامج CVE</h1>
-    <p class="lead">برنامج CVE هو الفهرس الذي يتفق عليه العالم لتسمية الثغرات الأمنية المعلنة، فلكل ثغرة رقم واحد يعرفه المورّد والباحث وفريق الاستجابة وأداة الفحص، ولذلك يتحدث الجميع عن الثغرة نفسها حين يذكرون رقمها.</p>
-  </header>
-
-  <div class="listen">
-    <p>استمع إلى هذا التعريف<small>قرابة دقيقة ونصف بصوت عربي فصيح</small></p>
-    <audio controls preload="none" src="/assets/audio/about-ar.mp3"></audio>
-  </div>
-
-  <figure class="figure">
-    <img src="/assets/img/scout.webp" alt="رائد واقف على قمة كثيب يظلل عينيه ويتطلع إلى نجمة في الأفق، وخلفه قافلة من الإبل تتبعه" width="1280" height="549" loading="lazy">
-    <figcaption>الرائد في العربية من يتقدم قومه فيستكشف لهم الطريق ويحذّرهم مما أمامه، ومن أمثالهم «الرائد لا يكذب أهله»، ومنه اسم هذا السجل.</figcaption>
-  </figure>
-
-  <div class="prose">
-    <h2 id="s1">ما الذي يعنيه الرقم</h2>
-    <p>يتكون رقم الثغرة من البادئة CVE ثم السنة ثم رقم تسلسلي من أربع خانات أو أكثر، مثل <bdi>CVE-2024-3094</bdi>، والسنة هي سنة حجز الرقم وليست بالضرورة سنة اكتشاف الثغرة أو نشرها، بينما لا يدل التسلسل على الخطورة أو الترتيب الزمني بين الجهات.</p>
-    <p>ويمر كل رقم بإحدى ثلاث حالات، فهو <strong>محجوز</strong> حين تحجزه جهة مرقّمة ولم تنشر تفاصيله بعد، ثم <strong>منشور</strong> حين يصدر سجله بوصف الثغرة والمنتجات المصابة والمراجع، أو <strong>مرفوض</strong> حين يتبين أنه مكرر أو أنه لا يمثل ثغرة، لذا لا ينبغي الاستناد إلى رقم مرفوض.</p>
-
-    <h2 id="s2">كيف يولد السجل</h2>
-  </div>
-  <ol class="steps">
-    <li><div><h3>اكتشاف الثغرة</h3><p>يجد باحث أو فريق داخلي أو مستخدم ضعفاً في منتج يمكن استغلاله للمساس بالسرية أو السلامة أو التوافر.</p></div></li>
-    <li><div><h3>الإبلاغ إلى الجهة المناسبة</h3><p>يُبلغ المكتشف المورّد أو الجهة المرقّمة التي يشمل نطاقها المنتج، وإذا لم توجد جهة كهذه فإن الجهة المرقّمة الأخيرة لنطاقها تتولى الطلب.</p></div></li>
-    <li><div><h3>حجز الرقم</h3><p>تحجز الجهة المرقّمة رقماً للثغرة وتنسق مع المورّد على موعد النشر وعلى الإصلاح، وقد يبقى الرقم محجوزاً مدة طويلة حتى يصدر الإصلاح.</p></div></li>
-    <li><div><h3>نشر السجل</h3><p>تنشر الجهة المرقّمة السجل في قائمة CVE بوصف الثغرة والمنتجات والإصدارات المصابة ومرجع عام واحد على الأقل، وتوصي قواعد البرنامج بنشره خلال 24 ساعة من إعلان الرقم وتلزم بألا يتجاوز ذلك 72 ساعة.</p></div></li>
-    <li><div><h3>الإثراء</h3><p>تضيف جهات النشر المعتمدة معلومات فوق السجل، فوكالة CISA تضيف تقييم الخطورة ونوع الضعف وتقدير الاستغلال، ويضيف البرنامج نفسه مراجع إضافية، ثم يقرأ رائد السجل كله ويعرضه بالعربية.</p></div></li>
-  </ol>
-  <div class="prose">
-    <h2 id="s3">من يشارك في البرنامج</h2>
-    <p>تدير البرنامج <strong>مؤسسة MITRE</strong> بصفتها أمانته العامة وبرعاية وكالة CISA الأمريكية، ويضع <strong>مجلس CVE</strong> سياساته، بينما يقع العمل اليومي على <strong>الجهات المرقّمة</strong> وهي مورّدون وفرق استجابة وباحثون ومنصات مكافآت يحق لكل منها ترقيم الثغرات داخل نطاقه، وتتبع كل جهة <strong>جهة جذرية</strong> تشرف عليها وتدربها، وتغطي <strong>الجهات المرقّمة الأخيرة</strong> ما لا يقع في نطاق أي جهة أخرى، أما <strong>جهات النشر المعتمدة</strong> فتضيف إلى السجلات معلومات من مصادرها.</p>
-    <p>وتضم القائمة الرسمية اليوم 585 جهة مرقّمة من 45 دولة، وليس بينها جهة من الدول العربية، و<a href="/cna/join/">هذا طريق جهة ترقيم عربية</a>.</p>
-
-    <h2 id="s4">كيف تقرأ السجل في رائد</h2>
-    <p>يبدأ كل سجل بخلاصة عربية تُكتب من حقوله المنظمة، أي من نوع الضعف في تصنيف CWE ومن متجه تقييم الخطورة CVSS واسم المنتج والمورّد، ولا تُترجم آلياً، ثم يأتي الوصف الأصلي كما كتبته الجهة المرقّمة دون تغيير لأنه النص المرجعي، ويُعرض بجانبه تقييم الخطورة مع مصدره، واحتمال الاستغلال خلال الثلاثين يوماً المقبلة من نظام EPSS، وإدراج الثغرة في قائمة CISA للثغرات المستغلة إن وُجد.</p>
-    <p>والفرق بين المؤشرات الثلاثة مهم، فتقييم CVSS يقيس شدة الأثر لو استُغلت الثغرة، بينما يقدّر EPSS احتمال أن تُستغل، أما قائمة الثغرات المستغلة فتثبت أنها استُغلت فعلاً، لذا تبدأ المعالجة عادة بالمستغلة ثم بما ارتفع احتماله وخطورته معاً.</p>
-
-    <h2 id="s5">كم مرة يتجدد الموقع</h2>
-    <p>يقرأ رائد سجل التغييرات الذي ينشره البرنامج كل ساعة، فيجلب كل سجل جديد أو معدّل ويعيد حساب الأعداد، ويحدّث قائمة CISA واحتمالات EPSS يومياً، ثم تصدر النشرة الأسبوعية كل أحد، ويعرض الموقع آخر ثلاثين يوماً في قوائمه، بينما تفتح صفحة السجل أي رقم منذ بداية البرنامج مباشرة من خدمة CVE الرسمية.</p>
-  </div>
-  </div>
-  <aside class="rail"><nav class="toc" aria-labelledby="toc-h"><p class="rail-label" id="toc-h">في هذه الصفحة</p><ol><li><a href="#s1">ما الذي يعنيه الرقم</a></li><li><a href="#s2">كيف يولد السجل</a></li><li><a href="#s3">من يشارك في البرنامج</a></li><li><a href="#s4">كيف تقرأ السجل في رائد</a></li><li><a href="#s5">كم مرة يتجدد الموقع</a></li></ol></nav><div class="rail-box"><p class="rail-label">في رائد اليوم</p><dl class="rail-stats"><div><dt>ثغرة نُشرت في آخر ثلاثين يوماً</dt><dd class="num">21,755</dd></div><div><dt>ثغرة ثبت استغلالها في قائمة CISA</dt><dd class="num">1,861</dd></div><div><dt>جهة مرقّمة في برنامج CVE</dt><dd class="num">585</dd></div></dl></div></aside>
-  </div>
-</div>
-
+  <section class="head">
+    <div class="wrap">
+      <div class="say">
+        <h1>عن <span class="name">رائد</span></h1>
+        <p class="lead">رائد سجل عربي للثغرات الأمنية المعلنة، يقرأ كل ما ينشره برنامج CVE خلال ساعة ويكتب خلاصته بالعربية لمن يدير الثغرات في مؤسسته.</p>
+        <p class="lead">تستخدم معلومات الأداة في تحديث كتاب «المرجع الخليجي الشامل في الأمن السيبراني» لعلي العنزي.</p>
+        <p class="actions"><a class="btn" href="https://gulfcyber.3li.info/">موقع الكتاب</a> <a class="textlink" href="https://cyberingulf.3li.info/">كتابه بالإنجليزية</a></p>
+      </div>
+      <div class="stage">
+        <a class="screen" href="../" tabindex="-1" aria-hidden="true"><img src="shot-ar.webp" width="1200" height="750" alt=""></a>
+        <a class="books" href="https://gulfcyber.3li.info/"><img src="books-ar.webp" width="800" height="674" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+      </div>
+    </div>
+  </section>
+  <section class="who" aria-labelledby="author">
+    <div class="wrap">
+      <div class="who-head">
+        <img class="who-face" src="author.webp" width="440" height="440" alt="علي العنزي" loading="lazy">
+        <h2 id="author">علي العنزي</h2>
+        <p>مهندس وقيادي في أمن المعلومات في الكويت</p>
+        <p><a href="https://3li.info" rel="author" dir="ltr">3li.info</a></p>
+      </div>
+      <dl class="who-facts"><div><dt>هندسة الأمن</dt><dd>يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت.</dd></div><div><dt>اللجان</dt><dd>يرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.</dd></div><div><dt>مجلس الإدارة</dt><dd>عضو سابق في مجلس إدارة إحدى كبرى شركات تقنية المعلومات في الكويت.</dd></div><div><dt>التعليم</dt><dd>درجتا ماجستير من جامعة الكويت في تقنية المعلومات وفي علم المكتبات والمعلومات.</dd></div><div><dt>الأبحاث</dt><dd><a href="https://www.researchgate.net/publication/384449388">أوراق منشورة عن تطبيق الضوابط الأمنية في المؤسسات الكويتية.</a></dd></div><div><dt>الأدوات</dt><dd><a href="https://github.com/SiteQ8">أدوات في الأمن السيبراني تخدم دول الخليج العربي، وشيفرتها منشورة على GitHub.</a></dd></div></dl>
+    </div>
+  </section>
+  <section class="adds" aria-labelledby="adds">
+    <div class="wrap">
+      <div class="adds-head"><h2 id="adds">ما تضيفه الأداة إلى الكتاب</h2><p>يتجدد رائد كل ساعة وتصدر نشرته كل أحد، فتؤخذ أعداد الكتاب وأمثلته منها ومعها تاريخها.</p></div>
+      <div class="flow">
+      <p class="flow-h"><a href="https://gulfcyber.3li.info/">المرجع الخليجي الشامل في الأمن السيبراني</a></p>
+      <ul class="flow-adds"><li>قائمة الثغرات التي ثبت استغلالها، بالعربية ومع موعد معالجة كل منها</li><li>أمثلة حديثة على ترتيب المعالجة بدرجة الخطورة واحتمال الاستغلال وثبوته</li><li>أكثر أنواع الضعف البرمجي تكرارا كل أسبوع، باسمها العربي وشرحها</li></ul>
+      <svg class="flow-lines" viewBox="0 0 100 19" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 3.17C48 3.17 52 1.5 100 1.5"/><path d="M0 9.50C48 9.50 52 7.5 100 7.5"/><path d="M0 15.83C48 15.83 52 8.5 100 8.5"/></svg>
+      <ol class="flow-toc n19"><li><span class="n">1</span> <span class="t">مدخل إلى أمن المعلومات</span></li><li class="on"><span class="n">2</span> <span class="t">التهديدات والمهاجمون</span><ul class="own"><li>قائمة الثغرات التي ثبت استغلالها، بالعربية ومع موعد معالجة كل منها</li></ul></li><li><span class="n">3</span> <span class="t">إدارة المخاطر</span></li><li><span class="n">4</span> <span class="t">الحوكمة والسياسات والأطر والامتثال</span></li><li><span class="n">5</span> <span class="t">التشفير</span></li><li><span class="n">6</span> <span class="t">الهوية والمصادقة وإدارة الصلاحيات</span></li><li><span class="n">7</span> <span class="t">أمن الشبكات</span></li><li class="on"><span class="n">8</span> <span class="t">أمن الأنظمة ونقاط النهاية</span><ul class="own"><li>أمثلة حديثة على ترتيب المعالجة بدرجة الخطورة واحتمال الاستغلال وثبوته</li></ul></li><li class="on"><span class="n">9</span> <span class="t">أمن التطبيقات والتطوير الآمن</span><ul class="own"><li>أكثر أنواع الضعف البرمجي تكرارا كل أسبوع، باسمها العربي وشرحها</li></ul></li><li><span class="n">10</span> <span class="t">أمن الحوسبة السحابية</span></li><li><span class="n">11</span> <span class="t">أمن البيانات والخصوصية</span></li><li><span class="n">12</span> <span class="t">أمن الأنظمة الصناعية وإنترنت الأشياء</span></li><li><span class="n">13</span> <span class="t">المعمارية الأمنية</span></li><li><span class="n">14</span> <span class="t">مراقبة الأمن والعمليات الأمنية</span></li><li><span class="n">15</span> <span class="t">الاستجابة للحوادث والتحقيق الرقمي</span></li><li><span class="n">16</span> <span class="t">استمرارية الأعمال والتعافي من الكوارث</span></li><li><span class="n">17</span> <span class="t">العنصر البشري والتوعية الأمنية</span></li><li><span class="n">18</span> <span class="t">الذكاء الاصطناعي وأمن المعلومات</span></li><li><span class="n">19</span> <span class="t">المسيرة المهنية في أمن المعلومات</span></li></ol>
+    </div>
+    </div>
+  </section>
 </main>
 <footer class="foot">
   <div class="wrap">
-    <div class="foot-mark" aria-hidden="true"><b>رائد</b><span>«الرائد لا يكذب أهله»</span></div>
-    <div class="cols">
-      <div>
-        <h4>رائد</h4>
-        <p>نسخة عربية مفتوحة من سجل الثغرات الأمنية المعلنة، تقرأ سجلات برنامج CVE كما تنشرها الجهات المرقّمة ثم تعرضها بالعربية وتتجدد كل ساعة.</p>
-        <p>المشروع مستقل ولا يتبع برنامج CVE أو مؤسسة MITRE أو وكالة CISA، والمرجع الرسمي لكل سجل هو موقع <a href="https://www.cve.org/" rel="noopener">cve.org</a>.</p>
-      </div>
-      <div>
-        <h4>الأقسام</h4>
-        <ul>
-          <li><a href="/latest/">أحدث الثغرات</a></li>
-          <li><a href="/kev/">الثغرات المستغلة فعلياً</a></li>
-          <li><a href="/week/">النشرة الأسبوعية</a></li>
-          <li><a href="/cna/join/">نحو جهة ترقيم عربية</a></li>
-          <li><a href="/advisories/">نشرات رائد</a></li>
-          <li><a href="/tools/cvss/">حاسبة درجة الخطورة</a></li>
-          <li><a href="/watch/">قائمة المتابعة</a></li>
-          <li><a href="/report/">أبلغ عن ثغرة</a></li>
-          <li><a href="/hall-of-fame/">قاعة الشرف</a></li>
-          <li><a href="/faq/">الأسئلة الشائعة</a></li>
-          <li><a href="/data/">البيانات المفتوحة</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>المصادر</h4>
-        <ul>
-          <li><a href="https://github.com/CVEProject/cvelistV5" rel="noopener">قائمة سجلات CVE</a></li>
-          <li><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener">قائمة CISA للثغرات المستغلة</a></li>
-          <li><a href="https://www.first.org/epss/" rel="noopener">نظام EPSS من FIRST</a></li>
-          <li><a href="https://cwe.mitre.org/" rel="noopener">تصنيف نقاط الضعف CWE</a></li>
-          <li><a href="https://github.com/SiteQ8/Raed" rel="noopener">الشيفرة المصدرية</a></li>
-        </ul>
-      </div>
-    </div>
-    <p class="fine">CVE® علامة تجارية مسجلة لمؤسسة MITRE، وتُستخدم سجلات البرنامج وفق <a href="https://www.cve.org/Legal/TermsOfUse" rel="noopener">شروط الاستخدام</a> التي تتيح نسخها وتوزيعها مع الإشارة إلى المصدر، أما الشيفرة فمنشورة برخصة MIT.</p>
+    <div><h2>تنويه</h2><p>رائد عمل مستقل لعلي العنزي ولا يمثل برنامج CVE ولا مؤسسة MITRE ولا وكالة CISA، وتعين خلاصته العربية على فهم الثغرة، أما المرجع فهو السجل الأصلي ونشرة المورد.</p></div>
+    <ul>
+      <li><a href="../">الصفحة الرئيسية</a></li>
+      <li><a href="https://github.com/SiteQ8/Raed">الشيفرة على GitHub</a></li>
+      <li><a href="https://github.3li.info">كل الأدوات</a></li>
+    </ul>
   </div>
 </footer>
-<script type="module" src="/assets/js/site.js"></script>
-
 </body>
 </html>

@@ -16,7 +16,7 @@ export function rowHtml(it) {
   return `<li><a class="row" href="/record/?id=${esc(it.i)}">
 <span class="id"><b dir="ltr">${idHtml(it.i)}</b><small>${dateAr(it.p, { year: false })}</small></span>
 <span class="what">${prod}<p>${html(summaryAr(it))}</p></span>
-<span class="marks">${sevMark(it.sv, it.s)}${it.k ? '<span class="kev">مستغلة فعلياً</span>' : ''}</span>
+<span class="marks">${sevMark(it.sv, it.s)}${it.k ? '<span class="kev">مستغلة فعليا</span>' : ''}</span>
 </a></li>`;
 }
 
@@ -65,7 +65,7 @@ export function downloadCsv(name, header, rows) {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 30000);
 }
-export const CSV_HEAD = ['رقم الثغرة', 'المورّد', 'المنتج', 'الخطورة', 'الدرجة', 'تاريخ النشر', 'مستغلة فعلياً', 'الرابط'];
+export const CSV_HEAD = ['رقم الثغرة', 'المورد', 'المنتج', 'الخطورة', 'الدرجة', 'تاريخ النشر', 'مستغلة فعليا', 'الرابط'];
 export const csvRow = (i, v, r, sv, s, p, k) => [i, v || '', r || '', SEV_AR[sv] || 'بلا تقييم', s ?? '', String(p || '').slice(0, 10), k ? 'نعم' : 'لا', `https://cve.3li.info/record/?id=${i}`];
 
 // Copies inside the click itself so Safari allows it; resolves to true when the text reached the clipboard.

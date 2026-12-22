@@ -26,6 +26,6 @@ export function descriptionIn(record, lang) {
 
 export const STATUS_AR = {
   draft: 'مسودة',
-  requested: 'طُلب له رقم من الجهة المرقّمة المختصة',
+  requested: 'طلب له رقم من جهة الترقيم المختصة',
   published: 'منشور في قائمة CVE',
 };

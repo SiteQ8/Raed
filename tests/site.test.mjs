@@ -18,13 +18,15 @@ const walk = (dir, ext, out = []) => {
   }
   return out;
 };
-const htmlFiles = walk(join(ROOT, 'docs'), ['.html']);
+// The page about Raed is printed apart, in Arabic and in English, so the gates of the Arabic site leave it out.
+const htmlFiles = walk(join(ROOT, 'docs'), ['.html']).filter((f) => !f.includes('/docs/about/'));
 const textFiles = [...htmlFiles, ...walk(join(ROOT, 'templates'), ['.html']), ...walk(join(ROOT, 'cna-kit'), ['.md', '.txt']),
   ...walk(join(ROOT, 'docs/assets'), ['.js']), ...walk(join(ROOT, 'scripts'), ['.mjs']), join(ROOT, 'README.md')].filter(existsSync);
 const AR = /[؀-ۿ]/;
 
 function blocks(html) {
-  const body = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '');
+  // The tour carries its words in two languages side by side, so it is not read as Arabic text.
+  const body = html.replace(/<!-- guide -->[\s\S]*?<!-- \/guide -->/g, '').replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '');
   const out = [];
   for (const m of body.matchAll(/<(p|li|dd|summary|h1|h2|h3|figcaption|td)\b[^>]*>([\s\S]*?)<\/\1>/g)) {
     if (/<(p|ul|ol|dl|table)\b/.test(m[2])) continue;
@@ -72,7 +74,7 @@ test('the engine writes one sentence with one final period', () => {
   const s = summaryAr(sample).replace(/[⁨⁩]/g, '');
   assert.match(s, /^ثغرة من نوع حقن أوامر نظام التشغيل في Gateway من Example/);
   assert.match(s, /9\.8 من 10 أي حرجة/);
-  assert.match(s, /قائمة الثغرات المستغلة فعلياً\.$/);
+  assert.match(s, /قائمة الثغرات المستغلة فعليا\.$/);
   assert.equal(s.replace(/\d\.\d/g, '').split('.').length, 2);
   assert.equal(summaryAr({ i: 'x', st: 'REJECTED' }).split('.').length, 2);
 });
@@ -137,7 +139,7 @@ test('every page has a title, a description and the custom domain is set', () =>
 
 test('sparse old records get an honest one sentence summary', () => {
   const s = summaryAr({ i: 'CVE-1999-0001', p: '1999-12-30T05:00:00' }).replace(/[\u2068\u2069]/g, '');
-  assert.match(s, /^ثغرة لم تذكر الجهة المرقّمة نوعها ولا منتجها/);
+  assert.match(s, /^ثغرة لم تذكر جهة الترقيم نوعها ولا منتجها/);
   assert.equal(s.split('.').length, 2);
 });
 
@@ -198,13 +200,13 @@ test('the report portal hands reports to GitHub private reporting or mail, never
   assert.match(js, /https:\/\/github\.com\/SiteQ8\/Raed\/security\/advisories\/new/);
   assert.ok(!/fetch\(|XMLHttpRequest|sendBeacon/.test(js), 'the portal must not send data anywhere');
   const page = readFileSync(join(ROOT, 'docs/report/index.html'), 'utf8');
-  assert.match(page, /تسعون يوماً/);
+  assert.match(page, /تسعون يوما/);
   assert.ok(Array.isArray(JSON.parse(readFileSync(join(ROOT, 'docs/data/hall-of-fame.json'), 'utf8'))));
   assert.match(readFileSync(join(ROOT, 'docs/.well-known/security.txt'), 'utf8'), /Acknowledgments: https:\/\/cve\.3li\.info\/hall-of-fame\//);
 });
 
 test('text pages carry the reading column and the rail on wide screens', () => {
-  for (const path of ['about', 'security', 'faq', 'data', 'advisories', 'hall-of-fame', 'week', 'cna/join']) {
+  for (const path of ['cve', 'security', 'faq', 'data', 'advisories', 'hall-of-fame', 'week', 'cna/join']) {
     const html = readFileSync(new URL(`../docs/${path}/index.html`, import.meta.url), 'utf8');
     assert.match(html, /<div class="doc">/, path);
     assert.match(html, /<aside class="rail">/, path);

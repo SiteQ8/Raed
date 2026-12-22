@@ -61,7 +61,7 @@ export function nVuln(n) {
   return countAr(n, { zero: 'لا ثغرات', one: 'ثغرة واحدة', two: 'ثغرتان', plural: 'ثغرات', acc: 'ثغرة', gen: 'ثغرة' });
 }
 export function nRecord(n) {
-  return countAr(n, { zero: 'لا سجلات', one: 'سجل واحد', two: 'سجلان', plural: 'سجلات', acc: 'سجلاً', gen: 'سجل' });
+  return countAr(n, { zero: 'لا سجلات', one: 'سجل واحد', two: 'سجلان', plural: 'سجلات', acc: 'سجلا', gen: 'سجل' });
 }
 
 // ---------- CVSS ----------
@@ -78,8 +78,8 @@ export function parseVector(vec) {
 
 const AV = { N: 'عبر الشبكة', A: 'من الشبكة المجاورة', L: 'بوصول محلي إلى الجهاز', P: 'بوصول مادي إلى الجهاز' };
 const PR = { N: 'دون أي صلاحيات', L: 'بصلاحيات مستخدم عادي', H: 'بصلاحيات مرتفعة' };
-const UI = { N: 'دون تدخل من المستخدم', R: 'بتدخل من المستخدم', P: 'بتدخل من المستخدم', A: 'بتدخل نشط من المستخدم' };
-const AC = { L: 'لا تتطلب ظروفاً خاصة', H: 'تتطلب ظروفاً خاصة يصعب توافرها' };
+const UI = { N: 'دون تدخل من المستخدم', R: 'بتدخل من المستخدم', P: 'بتدخل من المستخدم', A: 'بفعل مقصود من المستخدم' };
+const AC = { L: 'لا تتطلب ظروفا خاصة', H: 'تتطلب ظروفا خاصة يصعب توافرها' };
 
 export function vectorAr(vec) {
   const m = parseVector(vec);
@@ -88,8 +88,8 @@ export function vectorAr(vec) {
   if (m.AC) rows.push(['تعقيد الهجوم', m.AC === 'L' ? 'منخفض' : 'مرتفع']);
   if (m.AT) rows.push(['متطلبات الهجوم', m.AT === 'N' ? 'لا شيء' : 'وجود شروط مسبقة']);
   if (m.PR) rows.push(['الصلاحيات المطلوبة', { N: 'لا شيء', L: 'منخفضة', H: 'مرتفعة' }[m.PR] || m.PR]);
-  if (m.UI) rows.push(['تدخل المستخدم', { N: 'غير مطلوب', R: 'مطلوب', P: 'مطلوب بشكل سلبي', A: 'مطلوب بشكل نشط' }[m.UI] || m.UI]);
-  if (m.S) rows.push(['النطاق', m.S === 'C' ? 'يتجاوز المكوّن المصاب' : 'يقتصر على المكوّن المصاب']);
+  if (m.UI) rows.push(['تدخل المستخدم', { N: 'غير مطلوب', R: 'مطلوب', P: 'مطلوب دون قصد منه', A: 'مطلوب بفعل مقصود منه' }[m.UI] || m.UI]);
+  if (m.S) rows.push(['النطاق', m.S === 'C' ? 'يتجاوز المكون المصاب' : 'يقتصر على المكون المصاب']);
   const lvl = (v) => ({ H: 'مرتفع', L: 'منخفض', N: 'لا أثر' }[v] || v);
   if (m.C) rows.push(['الأثر في السرية', lvl(m.C)]);
   if (m.I) rows.push(['الأثر في السلامة', lvl(m.I)]);
@@ -127,9 +127,9 @@ function joinAnd(list) {
 
 // ---------- SSVC and EPSS ----------
 
-export const SSVC_X = { none: 'لا دليل على استغلالها', poc: 'نُشر إثبات مفهوم لاستغلالها', active: 'تُستغل فعلياً' };
+export const SSVC_X = { none: 'لا دليل على استغلالها', poc: 'يوجد مثال منشور لاستغلالها', active: 'تستغل فعليا' };
 export const SSVC_A = { yes: 'يمكن أتمتة استغلالها', no: 'لا يمكن أتمتة استغلالها بسهولة' };
-export const SSVC_T = { partial: 'تمنح المهاجم سيطرة جزئية', total: 'تمنح المهاجم سيطرة كاملة على المكوّن' };
+export const SSVC_T = { partial: 'تمنح المهاجم سيطرة جزئية', total: 'تمنح المهاجم سيطرة كاملة على المكون' };
 
 export function epssAr(e, ep) {
   if (e == null) return '';
@@ -141,7 +141,7 @@ export function epssAr(e, ep) {
     if (top <= 1) tail = ` وهي ضمن أعلى ${iso('1%')} من جميع الثغرات`;
     else if (top <= 10) tail = ` وهي ضمن أعلى ${iso(Math.ceil(top) + '%')} من جميع الثغرات`;
   }
-  return `يبلغ احتمال استغلالها خلال الثلاثين يوماً المقبلة ${iso(shown + '%')}${tail}`;
+  return `يبلغ احتمال استغلالها خلال الثلاثين يوما المقبلة ${iso(shown + '%')}${tail}`;
 }
 
 // ---------- Summary ----------
@@ -157,16 +157,16 @@ function productPhrase(it) {
 }
 
 export function summaryAr(it) {
-  if (it.st === 'REJECTED') return 'رُفض هذا المعرّف ولم يعد يمثل ثغرة، لذا لا ينبغي الاستناد إليه.';
-  if (it.st === 'RESERVED') return 'هذا المعرّف محجوز ولم تُنشر تفاصيله بعد.';
+  if (it.st === 'REJECTED') return 'ألغي هذا الرقم ولم يعد يمثل ثغرة، لذلك لا يستند إليه.';
+  if (it.st === 'RESERVED') return 'هذا الرقم محجوز ولم تنشر تفاصيله بعد.';
   const cw = (it.c || []).map(cweAr).find(Boolean);
   const kind = cw ? `ثغرة من نوع ${cw.name}` : 'ثغرة';
   const where = productPhrase(it);
   if (!cw && !where && !it.vec) {
     // Older records often carry only free text, so say so plainly instead of inventing detail.
-    let t = 'ثغرة لم تذكر الجهة المرقّمة نوعها ولا منتجها في حقول السجل المنظمة، لذا فالوصف الأصلي هو المرجع لتفاصيلها';
-    t += it.s != null && it.sv ? `، ويقدّر التقييم خطورتها بـ ${iso(Number(it.s).toFixed(1))} من 10 أي ${SEV_AR[it.sv] || ''}` : '، ولم يُنشر تقييم لخطورتها في السجل';
-    if (it.k) t += '، وقد أدرجتها CISA في قائمة الثغرات المستغلة فعلياً';
+    let t = 'ثغرة لم تذكر جهة الترقيم نوعها ولا منتجها في حقول السجل، لذلك فالوصف الأصلي هو المرجع في تفاصيلها';
+    t += it.s != null && it.sv ? `، ويقدر التقييم خطورتها بـ ${iso(Number(it.s).toFixed(1))} من 10 أي ${SEV_AR[it.sv] || ''}` : '، ولم ينشر تقييم لخطورتها في السجل';
+    if (it.k) t += '، وقد أدرجتها CISA في قائمة الثغرات المستغلة فعليا';
     return t + '.';
   }
   let s = [kind, where].filter(Boolean).join(' ');
@@ -178,17 +178,17 @@ export function summaryAr(it) {
   const imp = impacts(m);
   if (how.length) {
     s += `، ويمكن استغلالها ${how.length > 1 ? how.slice(0, -1).join(' و') + ' و' + how[how.length - 1] : how[0]}`;
-    if (imp.list.length) s += imp.soft ? ` للمساس جزئياً ب${joinAnd(imp.list)}` : ` للمساس ب${joinAnd(imp.list)}`;
+    if (imp.list.length) s += imp.soft ? ` للمساس جزئيا ب${joinAnd(imp.list)}` : ` للمساس ب${joinAnd(imp.list)}`;
   } else if (imp.list.length) {
     s += `، وتمس ${joinAnd(imp.list)}`;
   }
   if (it.s != null && it.sv) {
-    s += `، ويقدّر التقييم خطورتها بـ ${iso(Number(it.s).toFixed(1))} من 10 أي ${SEV_AR[it.sv] || ''}`;
+    s += `، ويقدر التقييم خطورتها بـ ${iso(Number(it.s).toFixed(1))} من 10 أي ${SEV_AR[it.sv] || ''}`;
   } else {
-    s += '، ولم تنشر الجهة المرقّمة تقييماً لخطورتها بعد';
+    s += '، ولم تنشر جهة الترقيم تقييما لخطورتها بعد';
   }
-  if (it.k) s += `، وقد أدرجتها CISA في قائمة الثغرات المستغلة فعلياً`;
-  else if (it.x?.x === 'active') s += '، وثمة دليل على استغلالها فعلياً';
+  if (it.k) s += `، وقد أدرجتها CISA في قائمة الثغرات المستغلة فعليا`;
+  else if (it.x?.x === 'active') s += '، وثمة دليل على استغلالها فعليا';
   return s + '.';
 }
 
@@ -205,7 +205,7 @@ export function versionsAr(a) {
     const st = v.status === 'affected' ? 'مصاب' : v.status === 'unaffected' ? 'غير مصاب' : 'غير معروف';
     let range;
     if (v.lessThan) range = v.version && v.version !== '0' && v.version !== '*' ? `من ${iso(v.version)} حتى ما قبل ${iso(v.lessThan)}` : `كل الإصدارات قبل ${iso(v.lessThan)}`;
-    else if (v.lessThanOrEqual) range = v.version && v.version !== '0' && v.version !== '*' ? `من ${iso(v.version)} حتى ${iso(v.lessThanOrEqual)} ضمناً` : `كل الإصدارات حتى ${iso(v.lessThanOrEqual)} ضمناً`;
+    else if (v.lessThanOrEqual) range = v.version && v.version !== '0' && v.version !== '*' ? `من ${iso(v.version)} حتى ${iso(v.lessThanOrEqual)} ضمنا` : `كل الإصدارات حتى ${iso(v.lessThanOrEqual)} ضمنا`;
     else range = v.version === '*' || v.version === 'all' ? 'كل الإصدارات' : `الإصدار ${iso(v.version)}`;
     out.push({ status: v.status, st, range });
   }

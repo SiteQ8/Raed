@@ -8,7 +8,7 @@ const status = document.getElementById('status');
 const id = (new URLSearchParams(location.search).get('id') || '').trim().toUpperCase();
 
 const TAG_AR = {
-  'vendor-advisory': 'نشرة المورّد', patch: 'إصلاح', exploit: 'شيفرة استغلال', 'third-party-advisory': 'نشرة جهة أخرى',
+  'vendor-advisory': 'نشرة المورد', patch: 'إصلاح', exploit: 'شيفرة استغلال', 'third-party-advisory': 'نشرة جهة أخرى',
   'issue-tracking': 'متابعة المشكلة', 'release-notes': 'ملاحظات الإصدار', mitigation: 'تخفيف', technical: 'تفاصيل تقنية',
   'x_refsource_CONFIRM': 'تأكيد', 'x_refsource_MISC': 'متفرقات', 'related': 'ذو صلة', 'signature': 'توقيع',
   'mailing-list': 'قائمة بريدية', 'permissions-required': 'يتطلب صلاحية', 'media-coverage': 'تغطية إعلامية', 'product': 'المنتج',
@@ -25,8 +25,8 @@ function refTags(tags) {
   }
   return out;
 }
-const CREDIT_AR = { finder: 'اكتشفها', reporter: 'أبلغ عنها', analyst: 'حللها', coordinator: 'نسّق الإفصاح', 'remediation developer': 'طوّر الإصلاح', 'remediation reviewer': 'راجع الإصلاح', 'remediation verifier': 'تحقق من الإصلاح', tool: 'أداة', sponsor: 'راعٍ', other: 'أخرى' };
-const SRC_AR = (s) => (s === 'cna' ? 'الجهة المرقّمة' : /cisa/i.test(s) ? 'وكالة CISA' : s);
+const CREDIT_AR = { finder: 'اكتشفها', reporter: 'أبلغ عنها', analyst: 'حللها', coordinator: 'نسق الإفصاح', 'remediation developer': 'طور الإصلاح', 'remediation reviewer': 'راجع الإصلاح', 'remediation verifier': 'تحقق من الإصلاح', tool: 'أداة', sponsor: 'راع', other: 'أخرى' };
+const SRC_AR = (s) => (s === 'cna' ? 'جهة الترقيم' : /cisa/i.test(s) ? 'وكالة CISA' : s);
 
 async function fetchRecord(cve) {
   try {
@@ -50,7 +50,7 @@ async function epss(cve) {
 }
 
 function panelScore(d) {
-  if (d.s == null) return `<div class="panel"><h3>الخطورة</h3><p class="count-line">لم تنشر الجهة المرقّمة ولا جهات النشر المعتمدة تقييماً لخطورة هذه الثغرة بعد.</p></div>`;
+  if (d.s == null) return `<div class="panel"><h3>الخطورة</h3><p class="count-line">لم تنشر جهة الترقيم ولا جهات النشر المعتمدة تقييما لخطورة هذه الثغرة بعد.</p></div>`;
   const cls = sevClass(d.sv);
   const rows = vectorAr(d.vec).map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
   const others = d.metrics.filter((m) => !(m.v === d.cv && m.src === d.cs && m.score === d.s));
@@ -67,8 +67,8 @@ ${others.length ? `<p class="label">تقييمات أخرى</p><dl class="facts"
 function panelExploit(d, ep, kev) {
   const parts = [];
   if (kev) {
-    parts.push(`<div class="panel" style="border-color:var(--kev)"><h3>مستغلة فعلياً</h3>
-<p style="margin:0 0 8px">أدرجتها وكالة CISA في قائمة الثغرات المستغلة فعلياً في ${dateAr(kev.da)}${kev.ra ? '، ورصدت استخدامها في حملات فدية' : ''}، وحددت لمعالجتها في الجهات الاتحادية الأمريكية موعداً أقصاه ${dateAr(kev.due)}.</p>
+    parts.push(`<div class="panel" style="border-color:var(--kev)"><h3>مستغلة فعليا</h3>
+<p style="margin:0 0 8px">أدرجتها وكالة CISA في قائمة الثغرات المستغلة فعليا في ${dateAr(kev.da)}${kev.ra ? '، ورصدت استخدامها في حملات فدية' : ''}، وحددت لمعالجتها في الجهات الاتحادية الأمريكية موعدا أقصاه ${dateAr(kev.due)}.</p>
 <p class="label">الإجراء المطلوب كما نشرته الوكالة</p><p class="ltr" style="margin:0;font-size:14.5px;text-align:left">${esc(kev.act || '')}</p></div>`);
   }
   if (ep) {
@@ -97,12 +97,12 @@ function affectedTable(d) {
     const unaffected = vs.filter((v) => v.status === 'unaffected').slice(0, 3);
     const prodName = a.product && a.product !== 'n/a' ? a.product : '';
     if (!prodName && !shown.length && !unaffected.length) continue;
-    rows.push(`<tr><td><bdi>${esc(prodName || 'لم يُحدد')}</bdi>${a.vendor && a.vendor !== 'n/a' ? `<br><small style="color:var(--muted)"><bdi>${esc(a.vendor)}</bdi></small>` : ''}</td>
-<td>${shown.map((v) => html(v.range)).join('<br>') || (a.defaultStatus === 'affected' ? 'كل الإصدارات' : 'لم تُذكر')}${vs.length > shown.length + unaffected.length ? '<br><small style="color:var(--muted)">وإصدارات أخرى في السجل الأصلي</small>' : ''}</td>
-<td>${unaffected.map((v) => html(v.range)).join('<br>') || '<span style="color:var(--muted)">لم تُذكر</span>'}</td></tr>`);
+    rows.push(`<tr><td><bdi>${esc(prodName || 'لم يحدد')}</bdi>${a.vendor && a.vendor !== 'n/a' ? `<br><small style="color:var(--muted)"><bdi>${esc(a.vendor)}</bdi></small>` : ''}</td>
+<td>${shown.map((v) => html(v.range)).join('<br>') || (a.defaultStatus === 'affected' ? 'كل الإصدارات' : 'لم تذكر')}${vs.length > shown.length + unaffected.length ? '<br><small style="color:var(--muted)">وإصدارات أخرى في السجل الأصلي</small>' : ''}</td>
+<td>${unaffected.map((v) => html(v.range)).join('<br>') || '<span style="color:var(--muted)">لم تذكر</span>'}</td></tr>`);
   }
   if (!rows.length) return '';
-  return `<h2>المنتجات والإصدارات</h2><div style="overflow-x:auto"><table class="t"><thead><tr><th scope="col">المنتج</th><th scope="col">الإصدارات المصابة</th><th scope="col">غير المصابة</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>${d.affected.length > 40 ? `<p class="count-line">يذكر السجل ${countAr(d.affected.length, { plural: 'منتجات', acc: 'منتجاً', gen: 'منتج' })}، والقائمة كاملة في السجل الأصلي.</p>` : ''}`;
+  return `<h2>المنتجات والإصدارات</h2><div style="overflow-x:auto"><table class="t"><thead><tr><th scope="col">المنتج</th><th scope="col">الإصدارات المصابة</th><th scope="col">غير المصابة</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>${d.affected.length > 40 ? `<p class="count-line">يذكر السجل ${countAr(d.affected.length, { plural: 'منتجات', acc: 'منتجا', gen: 'منتج' })}، والقائمة كاملة في السجل الأصلي.</p>` : ''}`;
 }
 
 function cweBlock(d) {
@@ -111,7 +111,7 @@ function cweBlock(d) {
     const ar = cweAr(c);
     const num = c.replace('CWE-', '');
     const link = /^\d+$/.test(num) ? `https://cwe.mitre.org/data/definitions/${num}.html` : null;
-    return `<div class="cwe-box panel"><h3 style="margin:0">${ar ? esc(ar.name) : 'نوع ضعف لم يُترجم بعد'} ${link ? `<a class="ltr" href="${link}" rel="noopener" style="font-weight:400;font-size:14px">${esc(c)}</a>` : `<bdi>${esc(c)}</bdi>`}</h3>${ar ? `<p>${esc(ar.why)}.</p>` : ''}${d.cweNames[c] ? `<p class="ltr" style="text-align:left;color:var(--muted);font-size:14px">${esc(d.cweNames[c])}</p>` : ''}</div>`;
+    return `<div class="cwe-box panel"><h3 style="margin:0">${ar ? esc(ar.name) : 'نوع ضعف لم يترجم بعد'} ${link ? `<a class="ltr" href="${link}" rel="noopener" style="font-weight:400;font-size:14px">${esc(c)}</a>` : `<bdi>${esc(c)}</bdi>`}</h3>${ar ? `<p>${esc(ar.why)}.</p>` : ''}${d.cweNames[c] ? `<p class="ltr" style="text-align:left;color:var(--muted);font-size:14px">${esc(d.cweNames[c])}</p>` : ''}</div>`;
   }).join('')}`;
 }
 
@@ -124,7 +124,7 @@ function render(d, kev, ep) {
   box.innerHTML = `
 <header class="rec-head">
   <h1 class="cve">${idHtml(d.i)}</h1>
-  <div class="state">${stateMark}${kev ? '<span class="kev">مستغلة فعلياً</span>' : ''}${d.r || d.v ? `<span class="prod-line"><bdi>${esc(d.r || d.v)}</bdi>${d.r && d.v && d.v !== d.r ? ` <small><bdi>${esc(d.v)}</bdi></small>` : ''}</span>` : ''}</div>
+  <div class="state">${stateMark}${kev ? '<span class="kev">مستغلة فعليا</span>' : ''}${d.r || d.v ? `<span class="prod-line"><bdi>${esc(d.r || d.v)}</bdi>${d.r && d.v && d.v !== d.r ? ` <small><bdi>${esc(d.v)}</bdi></small>` : ''}</span>` : ''}</div>
   <p class="summary">${html(summaryAr(it))}</p>
   <div class="rec-actions">
     <button class="btn quiet small" type="button" id="copy-sum">انسخ الخلاصة</button>
@@ -132,16 +132,16 @@ function render(d, kev, ep) {
     ${d.r || d.v ? `<button class="btn quiet small" type="button" id="follow" aria-pressed="false"></button>` : ''}
     <span class="count-line" id="rec-msg" role="status"></span>
   </div>
-  <p class="dates">نُشر في ${dateAr(d.p)} الساعة ${timeAr(d.p)}، وعُدّل آخر مرة في ${dateAr(d.u)}، والجهة المرقّمة <bdi>${esc(d.a)}</bdi>${d.reserved ? `، وحُجز الرقم في ${dateAr(d.reserved)}` : ''}.</p>
+  <p class="dates">نشر السجل في ${dateAr(d.p)} الساعة ${timeAr(d.p)}، وعدل آخر مرة في ${dateAr(d.u)}، وجهة الترقيم <bdi>${esc(d.a)}</bdi>${d.reserved ? `، وحجز الرقم في ${dateAr(d.reserved)}` : ''}.</p>
 </header>
 <div class="rec-grid">
   <div>
-    <p class="label">الوصف الأصلي كما نشرته الجهة المرقّمة</p>
+    <p class="label">الوصف الأصلي كما نشرته جهة الترقيم</p>
     ${d.t ? `<p class="ltr" style="text-align:left;font-weight:600;margin:0 0 8px">${esc(d.t)}</p>` : ''}
     <div class="original">${esc(d.d || 'No description.')}</div>
     ${cweBlock(d)}
     ${affectedTable(d)}
-    ${d.solutions || d.workarounds ? `<h2>الإصلاح والتخفيف</h2>${d.solutions ? `<p class="label">الحل كما نشرته الجهة المرقّمة</p><div class="original">${esc(d.solutions)}</div>` : ''}${d.workarounds ? `<p class="label">التخفيف المؤقت</p><div class="original">${esc(d.workarounds)}</div>` : ''}` : ''}
+    ${d.solutions || d.workarounds ? `<h2>الإصلاح والتخفيف</h2>${d.solutions ? `<p class="label">الحل كما نشرته جهة الترقيم</p><div class="original">${esc(d.solutions)}</div>` : ''}${d.workarounds ? `<p class="label">التخفيف المؤقت</p><div class="original">${esc(d.workarounds)}</div>` : ''}` : ''}
     ${d.refs.length ? `<h2>المراجع</h2><ul class="refs">${d.refs.slice(0, 60).map((r) => `<li><a href="${esc(r.url)}" rel="noopener nofollow">${esc(r.url)}</a>${refTags(r.tags).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</li>`).join('')}</ul>` : ''}
     ${d.credits.length ? `<h2>الشكر</h2><ul class="refs">${d.credits.map((c) => `<li><bdi>${esc(c.who)}</bdi> <span class="tag">${esc(CREDIT_AR[c.type] || c.type)}</span></li>`).join('')}</ul>` : ''}
   </div>
@@ -158,8 +158,8 @@ function render(d, kev, ep) {
   const msg = document.getElementById('rec-msg');
   const say = (t) => { msg.textContent = t; };
   const sum = `${d.i}: ${summaryAr(it).replace(/[\u2068\u2069]/g, '')} ${location.origin}/record/?id=${d.i}`;
-  document.getElementById('copy-sum').addEventListener('click', () => copyText(sum).then((ok) => say(ok ? 'نُسخت الخلاصة مع رابط السجل.' : 'تعذر النسخ التلقائي.')));
-  document.getElementById('copy-url').addEventListener('click', () => copyText(`${location.origin}/record/?id=${d.i}`).then((ok) => say(ok ? 'نُسخ الرابط.' : 'تعذر النسخ التلقائي.')));
+  document.getElementById('copy-sum').addEventListener('click', () => copyText(sum).then((ok) => say(ok ? 'الخلاصة ورابط السجل في الحافظة.' : 'تعذر النسخ التلقائي.')));
+  document.getElementById('copy-url').addEventListener('click', () => copyText(`${location.origin}/record/?id=${d.i}`).then((ok) => say(ok ? 'الرابط في الحافظة.' : 'تعذر النسخ التلقائي.')));
   const follow = document.getElementById('follow');
   if (follow) {
     const name = d.r || d.v;
@@ -167,9 +167,9 @@ function render(d, kev, ep) {
     const paint = () => { const o = on(); follow.setAttribute('aria-pressed', String(o)); follow.innerHTML = o ? 'تتابع هذا المنتج' : 'تابع هذا المنتج'; };
     follow.addEventListener('click', () => {
       const list = watchTerms();
-      if (on()) { saveWatch(list.filter((t) => norm(t) !== norm(name))); say('حُذف المنتج من قائمة المتابعة.'); }
-      else if (list.length >= 60) { say('بلغت قائمة المتابعة حدها وهو ستون اسماً.'); }
-      else { saveWatch([...list, name.slice(0, 60)]); msg.innerHTML = 'أُضيف المنتج إلى <a href="/watch/">قائمة المتابعة</a>.'; }
+      if (on()) { saveWatch(list.filter((t) => norm(t) !== norm(name))); say('لم تعد تتابع هذا المنتج.'); }
+      else if (list.length >= 60) { say('بلغت قائمة المتابعة حدها وهو ستون اسما.'); }
+      else { saveWatch([...list, name.slice(0, 60)]); msg.innerHTML = 'أضيف المنتج إلى <a href="/watch/">قائمة المتابعة</a>.'; }
       paint();
     });
     paint();
@@ -183,7 +183,7 @@ async function main() {
   document.getElementById('q').value = id;
   status.textContent = `يجري جلب السجل ${id} من خدمة CVE الرسمية.`;
   const [rec, kevShard, ep] = await Promise.all([fetchRecord(id), (Number(id.slice(4, 8)) <= new Date().getUTCFullYear() ? getJSON(`/data/kev/${id.slice(4, 8)}.json`).catch(() => ({})) : Promise.resolve({})), epss(id)]);
-  if (!rec) { status.textContent = `لم نجد السجل ${id} في قائمة CVE، فتأكد من الرقم، لأنه قد يكون محجوزاً ولم يُنشر سجله بعد.`; return; }
+  if (!rec) { status.textContent = `لم نجد السجل ${id} في قائمة CVE، فتأكد من الرقم، لأنه قد يكون محجوزا ولم ينشر سجله بعد.`; return; }
   const d = detail(rec);
   const kev = kevShard[id] || null;
   render(d, kev, ep);
