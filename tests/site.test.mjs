@@ -271,3 +271,13 @@ test('the typefaces come from the site itself', () => {
   for (const f of files) assert.ok(existsSync(join(ROOT, 'docs/assets', f)), f);
   for (const f of walk(join(ROOT, 'docs'), ['.html', '.css'])) assert.ok(!/fonts\.(googleapis|gstatic)\.com/.test(readFileSync(f, 'utf8')), `${f} asks another site for a typeface`);
 });
+
+test('the month that the page about Raed draws holds every record once, with the exploited ones in capitals', () => {
+  const index = JSON.parse(readFileSync(join(ROOT, 'docs/data/index.json'), 'utf8'));
+  const month = JSON.parse(readFileSync(join(ROOT, 'docs/about/month.json'), 'utf8'));
+  const sum = (k) => index.days.reduce((a, d) => a + d[k], 0);
+  assert.equal(month.records.length, index.total);
+  assert.equal(month.records.replace(/[a-z]/g, '').length, sum('k'));
+  assert.equal(month.records.replace(/[^cC]/g, '').length, sum('c'));
+  assert.match(month.records, /^[chmlnCHMLN]+$/);
+});

@@ -24,7 +24,7 @@ const strip = (s) => String(s).replace(/[⁨⁩]/g, '');
 // Isolates in engine output become <bdi> in HTML.
 export const html = (s) => esc(s).replace(/⁨/g, '<bdi>').replace(/⁩/g, '</bdi>');
 
-const MARK = `<svg viewBox="0 0 48 48" aria-hidden="true"> <defs><clipPath id="mk"><rect width="48" height="48" rx="11"/></clipPath></defs> <rect width="48" height="48" rx="11" fill="#0f5c63"/> <path fill="#e0a21b" d="M15 6 L17 11.8 L22.8 13.8 L17 15.8 L15 21.6 L13 15.8 L7.2 13.8 L13 11.8 Z"/> <g clip-path="url(#mk)"> <path fill="#f2e3bf" d="M-2 48 L-2 39 C 4 34.5, 9 33.2, 14 33.8 C 19 28.5, 26 25.8, 33 26.8 C 40 27.9, 45.5 32, 50 37 L50 48 Z"/> <path fill="#0f5c63" d="M31.6 30.2 C 34.6 31.8, 36.4 34.8, 36.2 38.6 C 36 43, 33.6 46.6, 30.4 49.5 L 26.6 49.5 C 29.4 46.4, 31.2 43, 31.2 39.4 C 31.2 36.6, 30 34.6, 27.8 33.4 Z"/> </g> </svg>`;
+const MARK = `<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="5" fill="#07333d"/><g stroke-width="3.2"><path d="M32 10.500C33.400 25 39 30.600 53.500 32C39 33.400 33.400 39 32 53.500C30.600 39 25 33.400 10.500 32C25 30.600 30.600 25 32 10.500Z" fill="none" stroke="#f3f6f8" stroke-width="2.8"/><circle cx="32" cy="32" r="2.8" fill="#d9b25f"/></g></svg>`;
 
 const NAV = [
   ['latest', '/latest/', 'أحدث الثغرات'],
@@ -177,6 +177,11 @@ function weekOf(dateStr) {
   return `${d.getUTCFullYear()}-W${String(wk).padStart(2, '0')}`;
 }
 
+// The month as the page about Raed draws it: one letter for every record, newest first. The letter is the severity,
+// and a capital letter means that attackers are known to use the flaw.
+const LETTER = { CRITICAL: 'c', HIGH: 'h', MEDIUM: 'm', LOW: 'l' };
+const monthLetters = (items) => items.filter((x) => !x.st).map((x) => (x.k ? (LETTER[x.sv] || 'n').toUpperCase() : LETTER[x.sv] || 'n')).join('');
+
 async function main() {
   const index = await readJSON(join(DATA, 'index.json'), { days: [] });
   const kev = await readJSON(join(DATA, 'kev.json'), []);
@@ -235,6 +240,7 @@ async function main() {
 
   await writeFile(join(DOCS, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${SITE}${u}</loc></url>`).join('\n')}\n</urlset>\n`);
   await writeFile(join(DOCS, 'feed.xml'), feed(ctx, await readWindow(days.slice(0, 7))));
+  await writeFile(join(DOCS, 'about', 'month.json'), JSON.stringify({ generated: index.generated, records: monthLetters(await readWindow(days)) }) + '\n');
   console.log(`built ${pages.length} pages and ${weeks.length} weekly digests`);
 }
 

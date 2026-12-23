@@ -1,82 +1,55 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+<!-- head -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
-<title>About Raed</title>
-<meta name="description" content="Raed is an Arabic register of published vulnerabilities. It reads what the CVE Program publishes within the hour and writes a summary in Arabic for the people who manage vulnerabilities.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Raed | Every new vulnerability, summed up in Arabic</title>
+<meta name="description" content="Every new vulnerability with a summary in Arabic, updated every hour.">
 <meta name="author" content="Ali AlEnezi">
 <link rel="canonical" href="https://cve.3li.info/about/en/">
-<link rel="alternate" hreflang="en" href="https://cve.3li.info/about/en/">
 <link rel="alternate" hreflang="ar" href="https://cve.3li.info/about/">
+<link rel="alternate" hreflang="en" href="https://cve.3li.info/about/en/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="About Raed">
-<meta property="og:description" content="Raed is an Arabic register of published vulnerabilities. It reads what the CVE Program publishes within the hour and writes a summary in Arabic for the people who manage vulnerabilities.">
+<meta property="og:title" content="Raed | Every new vulnerability, summed up in Arabic">
+<meta property="og:description" content="Every new vulnerability with a summary in Arabic, updated every hour.">
 <meta property="og:url" content="https://cve.3li.info/about/en/">
-<meta property="og:image" content="https://cve.3li.info/about/share.jpg">
+<meta property="og:image" content="https://cve.3li.info/about/share-en.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/svg+xml" href="../mark.svg">
-<link rel="stylesheet" href="../about.css">
+<link rel="stylesheet" href="../page.css">
+<script src="../film.js" defer></script>
+<script src="../record.js" defer></script>
+<!-- /head -->
 </head>
-<body>
-<a class="skip" href="#main">Skip to the content</a>
-<header class="top">
-  <div class="wrap">
-    <a class="mark" href="../../"><img src="../mark.svg" width="44" height="44" alt=""><span>Raed</span></a>
-    <div class="ends">
-      <a class="lang" href="../" lang="ar" hreflang="ar">العربية</a>
-      <a class="open" href="../../">Open the tool</a>
-    </div>
-  </div>
-</header>
-<main id="main">
-  <section class="head">
-    <div class="wrap">
-      <div class="say">
-        <h1>About <span class="name">Raed</span></h1>
-        <p class="lead">Raed is an Arabic register of published vulnerabilities. It reads what the CVE Program publishes within the hour and writes a summary in Arabic for the people who manage vulnerabilities.</p>
-        <p class="lead">Its information is used to update Ali AlEnezi’s textbook, Cybersecurity in the Gulf.</p>
-        <p class="actions"><a class="btn" href="https://cyberingulf.3li.info/">The book’s website</a> <a class="textlink" href="https://gulfcyber.3li.info/">His Arabic reference book</a></p>
-      </div>
-      <div class="stage">
-        <a class="screen" href="../../" tabindex="-1" aria-hidden="true"><img src="../shot-en.webp" width="1200" height="750" alt=""></a>
-        <a class="books" href="https://cyberingulf.3li.info/"><img src="../books-en.webp" width="800" height="674" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
-      </div>
-    </div>
-  </section>
-  <section class="who" aria-labelledby="author">
-    <div class="wrap">
-      <div class="who-head">
-        <img class="who-face" src="../author.webp" width="440" height="440" alt="Ali AlEnezi" loading="lazy">
-        <h2 id="author">Ali AlEnezi</h2>
-        <p>Senior security architect in Kuwait</p>
-        <p><a href="https://3li.info" rel="author" dir="ltr">3li.info</a></p>
-      </div>
-      <dl class="who-facts"><div><dt>Security architecture</dt><dd>Leads security architecture at one of the largest financial institutions in Kuwait.</dd></div><div><dt>Committees</dt><dd>Chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.</dd></div><div><dt>Board</dt><dd>A former board member of one of the largest information technology companies in Kuwait.</dd></div><div><dt>Education</dt><dd>Two master’s degrees from Kuwait University, in information technology and in library and information science.</dd></div><div><dt>Research</dt><dd><a href="https://www.researchgate.net/publication/384449388">Published papers on applying security controls in Kuwait.</a></dd></div><div><dt>Tools</dt><dd><a href="https://github.com/SiteQ8">Cybersecurity tools for the Arabian Gulf, with their code on GitHub.</a></dd></div></dl>
-    </div>
-  </section>
-  <section class="adds" aria-labelledby="adds">
-    <div class="wrap">
-      <div class="adds-head"><h2 id="adds">What the tool adds to the book</h2><p>Raed is refreshed every hour and closes a digest every Sunday, so the book takes its counts and examples from there, each with its date.</p></div>
-      <div class="flow">
-      <p class="flow-h"><a href="https://cyberingulf.3li.info/">Cybersecurity in the Gulf</a></p>
-      <ul class="flow-adds"><li>Fresh examples of what to fix first, weighing severity against likely and proven exploitation</li><li>The weakness types that recur most each week, with how many records carry them</li><li>The flaws attackers are known to exploit, with the date each one had to be fixed</li></ul>
-      <svg class="flow-lines" viewBox="0 0 100 23" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 3.83C48 3.83 52 7.5 100 7.5"/><path d="M0 11.50C48 11.50 52 8.5 100 8.5"/><path d="M0 19.17C48 19.17 52 18.5 100 18.5"/></svg>
-      <ol class="flow-toc n23"><li><span class="n">1</span> <span class="t">The Gulf as a Cyber Theatre</span></li><li><span class="n">2</span> <span class="t">Threat Actors and Landmark Incidents</span></li><li><span class="n">3</span> <span class="t">National Cybersecurity Governance</span></li><li><span class="n">4</span> <span class="t">Laws, Regulations, and Standards</span></li><li><span class="n">5</span> <span class="t">Principles of Security Engineering and Risk</span></li><li><span class="n">6</span> <span class="t">Identity, Access and National Digital Identity</span></li><li><span class="n">7</span> <span class="t">Cryptography and Trust Infrastructure</span></li><li class="on"><span class="n">8</span> <span class="t">Network and Cloud Security, Residency and Sovereignty</span><ul class="own"><li>Fresh examples of what to fix first, weighing severity against likely and proven exploitation</li></ul></li><li class="on"><span class="n">9</span> <span class="t">Application Security and Open Banking</span><ul class="own"><li>The weakness types that recur most each week, with how many records carry them</li></ul></li><li><span class="n">10</span> <span class="t">Data Protection and Privacy Engineering</span></li><li><span class="n">11</span> <span class="t">Security Architecture in Practice</span></li><li><span class="n">12</span> <span class="t">Zero Trust Architecture</span></li><li><span class="n">13</span> <span class="t">Post Quantum Migration</span></li><li><span class="n">14</span> <span class="t">Critical Infrastructure and Operational Technology</span></li><li><span class="n">15</span> <span class="t">Telecommunications and Digital Infrastructure</span></li><li><span class="n">16</span> <span class="t">Healthcare Security</span></li><li><span class="n">17</span> <span class="t">Financial Services Security</span></li><li><span class="n">18</span> <span class="t">Government, Smart Cities and Digital Services</span></li><li class="on"><span class="n">19</span> <span class="t">Security Operations, Threat Intelligence and Incident Response</span><ul class="own"><li>The flaws attackers are known to exploit, with the date each one had to be fixed</li></ul></li><li><span class="n">20</span> <span class="t">Offensive Security and Assurance</span></li><li><span class="n">21</span> <span class="t">People, Culture and Workforce</span></li><li><span class="n">22</span> <span class="t">Emerging Technologies</span></li><li><span class="n">23</span> <span class="t">Cyber Resilience and National Strategy</span></li></ol>
-    </div>
-    </div>
-  </section>
+<body class="f-text">
+<a class="skip" href="#record">Skip to the record</a>
+<header class="bar"><div class="wrap"><a class="who" href="https://github.3li.info/">Tools by Ali AlEnezi</a><nav><a class="code" href="https://github.com/SiteQ8/Raed">Code</a><a href="../" lang="ar" hreflang="ar">العربية</a></nav></div></header>
+<main>
+<div class="wrap hero"><div><h1>Raed</h1><p class="ask">The world’s list of vulnerabilities, CVE, for people who work in Arabic. Raed reads every new record and writes what it hits, how it is used and how severe it is.</p><a class="btn" href="../../">Open Raed</a><dl class="facts"><dt>It reads</dt><dd>the CVE list every hour, last <span id="last">at the time at the foot of each page</span></dd><dt>It writes</dt><dd>a summary in Arabic for each one, with the original text, the score and whether attackers use it</dd><dt>It sends out</dt><dd>a digest every Sunday, and keeps a watch list of what you run</dd><dt>Its name</dt><dd>means the scout, who by an Arabic saying never lies to his people</dd></dl></div><figure class="film"><video src="../flow.mp4" poster="../flow.jpg" data-phone="../flow-phone" width="1600" height="1056" loop muted playsinline preload="metadata" aria-label="Ten seconds of Raed: a search for Fortinet, then the record of one vulnerability with its Arabic summary, its original description and its score"></video><button type="button" hidden></button><figcaption>A search for Fortinet finds 19 vulnerabilities published in the last thirty days. One of them is opened. Its summary is in Arabic, with the original description and the score under it.</figcaption></figure></div>
+<section class="wrap s"><h2>Every phrase of the summary comes from a field of the record</h2><p>Fortinet published this record on 10 December 2026. Its description is one sentence with 16 version ranges in it, and Raed does not translate it. It reads the fields that mean the same thing in every record, whoever wrote it, and writes the summary from them.</p>
+<div class="pair">
+  <div class="sum"><h3>The summary, and beside each phrase the field it came from</h3><p class="news" id="news" lang="ar" dir="rtl">ثغرة من نوع <span>اجتياز المسار</span><small aria-hidden="true">CWE-22</small> في <span><bdi>FortiAnalyzer</bdi></span><small aria-hidden="true">product</small> من <span><bdi>Fortinet</bdi></span><small aria-hidden="true">vendor</small>، ويمكن استغلالها <span>عبر الشبكة</span><small aria-hidden="true">AV:N</small> <span>ودون أي صلاحيات</span><small aria-hidden="true">PR:N</small> <span>ودون تدخل من المستخدم</span><small aria-hidden="true">UI:N</small> للمساس <span>بسرية البيانات</span><small aria-hidden="true">C:H</small> <span>وسلامتها</span><small aria-hidden="true">I:H</small> <span>وتوافر الخدمة</span><small aria-hidden="true">A:H</small>، ودرجة خطورتها <span>9.8</span><small aria-hidden="true">baseScore</small> من 10 أي <span>حرجة</span><small aria-hidden="true">baseSeverity</small>.</p>
+  <p class="gloss"><b>It says:</b> <span id="gloss" aria-live="polite">A flaw of the type “path traversal” in FortiAnalyzer from Fortinet. It can be exploited over the network, without any privileges and without any action by a user, and it harms the confidentiality and integrity of data and the availability of the service. Its severity is 9.8 out of 10, which is critical.</span></p></div>
+  <div class="rec" id="record" lang="en" data-vec="CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H/E:P/RL:O/RC:C" data-vendor="Fortinet" data-product="FortiAnalyzer"><h3 lang="en" dir="ltr">The record as it was published</h3>
+    <dl>
+      <div><dt>cveId</dt><dd>CVE-2026-149137</dd></div>
+      <div class="who"><dt>vendor</dt><dd><u>Fortinet</u></dd></div>
+      <div class="who"><dt>product</dt><dd><u>FortiAnalyzer</u></dd></div>
+      <div class="free"><dt>description</dt><dd>An improper limitation of a pathname to a restricted directory (&#x27;path traversal&#x27;) vulnerability in Fortinet FortiAnalyzer 8.0.0 through 8.0.1, FortiAnalyzer 7.6.0 through 7.6.7, … may allow an unauthenticated attacker to execute unauthorized code or commands via specially crafted packets<span class="no" lang="en">Raed does not read this field. It shows it as it is, under the summary.</span></dd></div>
+      <div><dt>cweId</dt><dd><button type="button" data-c disabled><b>CWE-22</b></button></dd></div>
+      <div><dt>baseScore</dt><dd><u id="score">9.8</u></dd></div>
+      <div><dt>baseSeverity</dt><dd><u id="sev">CRITICAL</u></dd></div>
+      <div><dt>vectorString</dt><dd><ul class="keys"><li><button type="button" data-m="AV" disabled><b>AV:N</b></button><span lang="en" dir="ltr">vector</span></li><li><button type="button" data-m="AC" disabled><b>AC:L</b></button><span lang="en" dir="ltr">complexity</span></li><li><button type="button" data-m="PR" disabled><b>PR:N</b></button><span lang="en" dir="ltr">privileges</span></li><li><button type="button" data-m="UI" disabled><b>UI:N</b></button><span lang="en" dir="ltr">user</span></li><li><button type="button" data-m="S" disabled><b>S:U</b></button><span lang="en" dir="ltr">scope</span></li><li><button type="button" data-m="C" disabled><b>C:H</b></button><span lang="en" dir="ltr">secrecy</span></li><li><button type="button" data-m="I" disabled><b>I:H</b></button><span lang="en" dir="ltr">integrity</span></li><li><button type="button" data-m="A" disabled><b>A:H</b></button><span lang="en" dir="ltr">availability</span></li></ul></dd></div>
+    </dl>
+    <div id="try" lang="en" hidden><p>Change any of these eight codes, or the type of weakness, and the summary changes with the score.</p><p hidden>You changed the record, so FortiAnalyzer is left out.</p><button type="button" hidden>Put the record back</button></div></div>
+</div></section>
+<section class="wrap s"><h2>The score alone cannot say where to start</h2><p>These are the vulnerabilities of the last thirty days, <b data-n="all">21,904</b> of them. Attackers are known to use <b data-n="used">38</b>, and <b data-n="late">19</b> of those were not rated critical.</p><p>Go by score alone and there are <b data-n="crit">1,804</b> critical ones to get through before you reach them. So beside every score Raed says whether CISA has it on <a href="../../kev/">the list of exploited ones</a>, and what chance EPSS gives it of being used in the next thirty days.</p><ul class="sevs"><li class="heads" aria-hidden="true"><span>Severity</span><span>Vulnerabilities</span><span>Known to be used, one dot each</span></li><li data-sev="c"><b>Critical</b><svg viewBox="0 0 1000 12" preserveAspectRatio="none" aria-hidden="true"><rect class="v" x="0" width="207" height="12"/></svg><span class="many">1,804</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="hit">19</span></li><li data-sev="h"><b>High</b><svg viewBox="0 0 1000 12" preserveAspectRatio="none" aria-hidden="true"><rect class="v" x="0" width="878" height="12"/></svg><span class="many">7,665</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="hit">16</span></li><li data-sev="m"><b>Medium</b><svg viewBox="0 0 1000 12" preserveAspectRatio="none" aria-hidden="true"><rect class="v" x="0" width="1000" height="12"/></svg><span class="many">8,728</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="hit">3</span></li><li data-sev="l"><b>Low</b><svg viewBox="0 0 1000 12" preserveAspectRatio="none" aria-hidden="true"><rect class="v" x="0" width="106" height="12"/></svg><span class="many">926</span><span class="dots" aria-hidden="true"></span><span class="hit">0</span></li><li data-sev="n"><b>No score</b><svg viewBox="0 0 1000 12" preserveAspectRatio="none" aria-hidden="true"><rect class="v" x="0" width="319" height="12"/></svg><span class="many">2,781</span><span class="dots" aria-hidden="true"></span><span class="hit">0</span></li></ul></section>
+<section class="wrap s two"><h2>Watch what you run</h2><div><p>Type a product or a vendor, and a watch list opens with its vulnerabilities alone. When you come back, it can show what is new since your last visit. The list is kept in your browser and sent to nobody.</p><form class="watch" id="watch" hidden><label class="hear" for="name">Product or vendor</label><input id="name" type="search" dir="auto" autocomplete="off" spellcheck="false" placeholder="FortiOS"><button class="btn" type="submit">Watch it</button></form><p class="x4a909e">If you have a CVE number, <a href="../../">look it up on the front page</a>. Every number published since 1999 opens with its summary in Arabic. If you would rather have the whole week on one page, there is <a href="../../week/">a digest every Sunday</a>.</p></div></section>
+<section class="wrap s halves"><div><h2>What the summary leaves out</h2><ul class="limits xd4c049"><li>The original description of this vulnerability says that an attacker may run commands on the device. The summary does not, because it is never written from free text. So the original stays under it, and the original is the reference.</li><li>Some records are published before anyone has rated them. They stand without a score until the authority that published them gives one.</li><li>Raed does not scan your devices and does not know what you own. It holds only what has a CVE number. And the site is in Arabic: this page is its only one in English.</li></ul></div><div><h2>In my textbook</h2><p class="xd4c049">Chapter 8 of my textbook, <a href="https://cyberingulf.3li.info/">Cybersecurity in the Gulf</a>, asks for exposed systems to be patched within days. The examples of what to fix first come from Raed, each with its date.</p></div></section>
 </main>
-<footer class="foot">
-  <div class="wrap">
-    <div><h2>Disclaimer</h2><p>Raed is independent work by Ali AlEnezi and does not represent the CVE Program, MITRE or CISA. Its Arabic summary helps you understand a flaw. The reference is the original record and the vendor’s advisory.</p></div>
-    <ul>
-      <li><a href="../../">Home</a></li>
-      <li><a href="https://github.com/SiteQ8/Raed">Code on GitHub</a></li>
-      <li><a href="https://github.3li.info">All the tools</a></li>
-    </ul>
-  </div>
-</footer>
+<footer class="foot"><div class="wrap"><div><p>Raed is the work of <a href="https://3li.info">Ali AlEnezi</a>, a senior security architect in Kuwait.</p><p>It is independent and does not represent the CVE Program, MITRE or CISA.</p></div><ul><li><a href="https://github.com/SiteQ8/Raed">Code on GitHub</a></li><li><a href="https://github.3li.info/">My other tools</a></li></ul></div></footer>
 </body>
 </html>
